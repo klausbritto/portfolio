@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System · Klaus Britto</title>
+<meta name="claude:search" content="Documentação do design system do portfólio de um designer UX/UI: princípios, tokens de cor dos temas escuro e claro com contraste calculado, escala tipográfica, espaçamento, raios, elevação, movimento, grid, ícones e componentes ao vivo. Visual de canvas de ferramenta de design, bilíngue PT/EN.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ba9d5c28-4b38-4f20-bfba-279bce9f85fe" data-domains="klausbritto.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: documentação técnica e calma, no mesmo canvas do portfólio.
+   IDEA: a página é o arquivo de biblioteca do Figma — cada seção é um frame que documenta um grupo de tokens ou componentes.
+   PICTURE: componentes reais renderizados ao vivo, com os mesmos estilos do site.
+   COLOUR and TYPE: os tokens do próprio portfólio (escuro padrão, claro opcional); Inter Tight + Inter.
+   LAYOUT: índice fixo à esquerda acima de 1000px, frames empilhados à direita. */
+:root,:root[data-mode=dark]{color-scheme:dark;--canvas:#1e1e1e;--dot:#3b3b3b;--frame:#2c2c2c;--ink:#f2f2f2;--mut:#a8a8a8;--line:#3e3e3e;--edge:#383838;--comp:#b9a4ff;--sel:#0d99ff;--bar:#2c2c2c;--sub:#242424}
+html:root[data-mode=light]{color-scheme:light;--canvas:#ffffff;--dot:#d9d9d9;--frame:#ffffff;--ink:#1e1e1e;--mut:#6b6b6b;--line:#e6e6e6;--edge:#e6e6e6;--comp:#5b35e8;--bar:#ffffff;--sub:#f7f7f7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--canvas) radial-gradient(var(--dot) 1.1px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:15.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}a{color:inherit}code{font:500 12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--sub);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+[data-lang=pt] [data-l=en],[data-lang=en] [data-l=pt]{display:none!important}
+:focus-visible{outline:2px solid var(--sel);outline-offset:3px;border-radius:6px}
+.kb-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--canvas);padding:12px 18px;border-radius:10px;font-size:14px;transition:.25s;z-index:60;pointer-events:none;max-width:min(92vw,460px)}.kb-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;background:var(--bar);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;gap:20px;padding:14px max(4vw,16px)}
+.nav .me{font-weight:600;text-decoration:none;white-space:nowrap;font-size:15.5px;display:flex;gap:8px;align-items:center}
+.nav .me span{color:var(--mut);font-weight:500}
+.nav .back{margin-left:auto;text-decoration:none;font-size:15px;color:var(--mut);white-space:nowrap}.nav .back:hover{color:var(--ink)}
+.modes{display:flex;gap:2px;background:var(--canvas);border-radius:8px;padding:3px;border:1px solid var(--line)}
+.modes button{width:34px;height:30px;border-radius:6px;border:0;background:none;color:var(--mut);cursor:pointer;display:grid;place-items:center;padding:0}
+.modes button svg{width:16px;height:16px}.modes button:hover{color:var(--ink)}
+.modes button[aria-pressed=true]{background:var(--frame);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.25)}
+.lang{display:flex;gap:10px}
+.lang button{border:0;background:none;color:var(--mut);font:500 15px Inter,sans-serif;cursor:pointer;min-height:36px;min-width:30px;padding:0}
+.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;max-width:1360px;margin:0 auto;padding:40px max(4vw,16px) 96px}
+.toc{position:sticky;top:88px;align-self:start;display:grid;gap:2px}
+.toc b{font-size:12.5px;font-weight:600;color:var(--mut);padding:0 10px 8px}
+.toc a{text-decoration:none;font-size:13.5px;color:var(--mut);padding:7px 10px;border-radius:6px;min-height:34px;display:flex;align-items:center}
+.toc a:hover{background:var(--frame);color:var(--ink)}.toc a.on{background:color-mix(in srgb,var(--sel) 16%,transparent);color:var(--sel)}
+main>section{margin-bottom:48px;scroll-margin-top:84px}
+.flabel{font-size:12.5px;font-weight:500;color:var(--mut);margin:0 0 8px 2px;display:flex;gap:8px;align-items:center}
+.flabel svg{width:12px;height:12px}
+.frame{background:var(--frame);border-radius:4px;box-shadow:0 0 0 1px var(--edge),0 2px 8px -4px rgb(0 0 0/.08);position:relative;padding:clamp(22px,3.4vw,44px);outline:1.5px solid transparent;transition:outline-color .3s}
+.frame.sel{outline-color:var(--sel)}
+.frame.sel::before,.frame.sel::after{content:"";position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid var(--sel);top:-5px;left:-5px}
+.frame.sel::after{left:auto;right:-5px;top:auto;bottom:-5px}
+.frame h2{font-size:clamp(26px,3vw,36px);font-weight:700;margin-bottom:10px}
+.frame>.lead{color:var(--mut);max-width:70ch;margin-bottom:26px}
+.frame h3{font-size:16px;font-weight:700;margin:28px 0 12px}
+.frame h3:first-of-type{margin-top:0}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+@media(max-width:1000px){.shell{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+@media(max-width:620px){.nav .me span{display:none}}
+</style>
+<header class="nav"><div class="w">
+  <a class="me" href="index.html">Klaus Britto <span>/ Design System</span></a>
+  <a class="back" href="index.html">← <span data-l="pt">Voltar ao portfólio</span><span data-l="en">Back to portfolio</span></a>
+  <div class="modes" role="group" aria-label="Tema / Theme"><button type="button" data-mode="dark" aria-pressed="true" aria-label="Tema escuro / Dark theme" title="Escuro / Dark"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg></button><button type="button" data-mode="light" aria-pressed="false" aria-label="Tema claro / Light theme" title="Claro / Light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="3" fill="currentColor" stroke="none"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg></button></div>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button data-setlang="pt" aria-pressed="true">PT</button><button data-setlang="en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<div class="shell">
+<nav class="toc" aria-label="Índice / Contents" id="toc">
+  <b><span data-l="pt">Páginas</span><span data-l="en">Pages</span></b>
+</nav>
+<main>
+
+<style>
+.intro h1{font-size:clamp(40px,5.6vw,68px);font-weight:800;margin:6px 0 14px}
+.intro .lead{font-size:17px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mut)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--sel)}
+.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.princ div{border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.princ b{display:block;font:700 16px "Inter Tight",sans-serif;margin-bottom:6px}
+.princ p{color:var(--mut);font-size:14.5px}
+@media(max-width:760px){.princ{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="visao-geral" data-title="Visão geral|Overview">
+  <p class="flabel"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 0v12M9 0v12M0 3h12M0 9h12"/></svg>Cover</p>
+  <div class="frame intro">
+    <div class="meta-row"><span class="pill"><i></i>v1.0</span><span class="pill"><span data-l="pt">Atualizado em dez/2026</span><span data-l="en">Updated Dec 2026</span></span><span class="pill">PT · EN</span><span class="pill"><span data-l="pt">Temas escuro e claro</span><span data-l="en">Dark & light themes</span></span></div>
+    <h1>Design System</h1>
+    <p class="lead"><span data-l="pt">A biblioteca que sustenta o meu portfólio: tokens de cor, tipografia, espaçamento, raios, elevação e movimento, além dos componentes da interface. Todos os exemplos desta página usam os mesmos estilos do site e os valores são lidos ao vivo do navegador.</span><span data-l="en">The library behind my portfolio: color, type, spacing, radius, elevation and motion tokens, plus the interface components. Every example on this page uses the site's own styles, and values are read live from the browser.</span></p>
+    <h3><span data-l="pt">Princípios</span><span data-l="en">Principles</span></h3>
+    <div class="princ">
+      <div><b><span data-l="pt">O canvas é a metáfora</span><span data-l="en">The canvas is the metaphor</span></b><p><span data-l="pt">Frames, seleção, anotações e comentários vêm do vocabulário de uma ferramenta de design. A interface mostra como o trabalho é feito.</span><span data-l="en">Frames, selection, annotations and comments come from a design tool's vocabulary. The interface shows how the work gets done.</span></p></div>
+      <div><b><span data-l="pt">Conteúdo primeiro</span><span data-l="en">Content first</span></b><p><span data-l="pt">Poucas cores, contraste alto e um único acento azul. A cor de cada case aparece só onde identifica o projeto.</span><span data-l="en">Few colors, high contrast and a single blue accent. Each case's color appears only where it identifies the project.</span></p></div>
+      <div><b><span data-l="pt">Acessível por padrão</span><span data-l="en">Accessible by default</span></b><p><span data-l="pt">Foco sempre visível, alvos de toque de pelo menos 30–40px, movimento reduzido respeitado e conteúdo bilíngue sem recarregar a página.</span><span data-l="en">Always-visible focus, touch targets of at least 30–40px, reduced motion respected and bilingual content without a reload.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.swgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.swc{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--frame);text-align:left;font:inherit;color:inherit;padding:0;cursor:pointer}
+.swc:hover{border-color:var(--sel)}
+.swc .chip{height:64px;display:flex}
+.swc .chip span{flex:1}
+.swc .info{padding:10px 12px;display:grid;gap:2px}
+.swc b{font-size:13.5px;font-weight:600}
+.swc small{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ctab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.ctab th,.ctab td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+.ctab th{font-size:12.5px;color:var(--mut);font-weight:600}
+.ctab td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,#22c55e 18%,transparent);color:light-dark(#15803d,#4ade80)}
+.lo{background:color-mix(in srgb,#f59e0b 20%,transparent);color:light-dark(#b45309,#fbbf24)}
+.scroll{overflow-x:auto}
+</style>
+<section id="cores" data-title="Cores|Color">
+  <p class="flabel"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1" width="10" height="10" rx="2"/></svg>Foundations / Color</p>
+  <div class="frame">
+    <h2><span data-l="pt">Cores</span><span data-l="en">Color</span></h2>
+    <p class="lead"><span data-l="pt">Tokens semânticos com um valor para cada tema. Cada amostra mostra o escuro à esquerda e o claro à direita; clique para copiar o valor do tema atual.</span><span data-l="en">Semantic tokens with one value per theme. Each swatch shows dark on the left and light on the right; click to copy the current theme's value.</span></p>
+    <h3><span data-l="pt">Superfícies e texto</span><span data-l="en">Surfaces and text</span></h3>
+    <div class="swgrid" id="sw-core"></div>
+    <h3><span data-l="pt">Acentos</span><span data-l="en">Accents</span></h3>
+    <div class="swgrid" id="sw-acc"></div>
+    <h3><span data-l="pt">Cores dos cases</span><span data-l="en">Case colors</span></h3>
+    <div class="swgrid" id="sw-case"></div>
+    <p class="note"><span data-l="pt">Usadas só nas capas, no marcador do card e no fundo do KPI, a 12% de opacidade.</span><span data-l="en">Used only on covers, the card marker and the KPI background, at 12% opacity.</span></p>
+    <h3><span data-l="pt">Contraste (WCAG 2.2)</span><span data-l="en">Contrast (WCAG 2.2)</span></h3>
+    <div class="scroll"><table class="ctab" id="contrast"><thead><tr><th><span data-l="pt">Par</span><span data-l="en">Pair</span></th><th><span data-l="pt">Tema</span><span data-l="en">Theme</span></th><th class="n" style="text-align:right">Ratio</th><th><span data-l="pt">Resultado</span><span data-l="en">Result</span></th></tr></thead><tbody></tbody></table></div>
+    <p class="note"><span data-l="pt">Calculado ao vivo a partir dos valores hex. AA pede 4,5:1 para texto normal e 3:1 para texto grande e elementos de interface.</span><span data-l="en">Calculated live from the hex values. AA requires 4.5:1 for normal text and 3:1 for large text and UI elements.</span></p>
+  </div>
+</section>
+
+<style>
+.typ{display:grid;gap:0}
+.trow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}
+.trow .spec b{display:block;font-size:13.5px}
+.trow .spec span{display:block;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.trow .smp{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:8px}
+.fam div{border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.fam .aa{font-size:56px;line-height:1;margin-bottom:10px}
+.fam b{display:block;font-size:14px}.fam span{font-size:12.5px;color:var(--mut)}
+@media(max-width:700px){.trow{grid-template-columns:minmax(0,1fr);gap:6px}.fam{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tipografia" data-title="Tipografia|Typography">
+  <p class="flabel"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 2h8M6 2v8"/></svg>Foundations / Typography</p>
+  <div class="frame">
+    <h2><span data-l="pt">Tipografia</span><span data-l="en">Typography</span></h2>
+    <p class="lead"><span data-l="pt">Duas famílias do Google Fonts: Inter Tight para títulos e números, Inter para texto e interface. Títulos usam entrelinha 1.05 e espaçamento −0,02em; os tamanhos fluidos usam clamp() entre o celular e o desktop.</span><span data-l="en">Two Google Fonts families: Inter Tight for headings and numbers, Inter for text and UI. Headings use 1.05 line height and −0.02em tracking; fluid sizes use clamp() between mobile and desktop.</span></p>
+    <div class="fam">
+      <div><div class="aa" style="font-family:'Inter Tight';font-weight:800">Aa</div><b>Inter Tight</b><span>500 · 600 · 700 · 800 — <span data-l="pt">títulos, números, KPIs</span><span data-l="en">headings, numbers, KPIs</span></span></div>
+      <div><div class="aa" style="font-family:Inter;font-weight:500">Aa</div><b>Inter</b><span>400 · 500 · 600 — <span data-l="pt">texto, navegação, botões</span><span data-l="en">body, navigation, buttons</span></span></div>
+    </div>
+    <h3><span data-l="pt">Escala</span><span data-l="en">Scale</span></h3>
+    <div class="typ" id="typ"></div>
+    <p class="note"><span data-l="pt">Os valores em px mostram o tamanho calculado na largura atual da janela; redimensione para ver os fluidos mudarem.</span><span data-l="en">The px values show the computed size at the current window width; resize to watch the fluid ones change.</span></p>
+  </div>
+</section>
+
+<style>
+.sp{display:grid;gap:8px}
+.sprow{display:grid;grid-template-columns:70px 60px minmax(0,1fr);gap:14px;align-items:center;font-size:13px}
+.sprow span{color:var(--mut);font-variant-numeric:tabular-nums}
+.sprow i{display:block;height:14px;background:color-mix(in srgb,var(--sel) 30%,transparent);border:1px solid var(--sel);border-radius:2px}
+.lay{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.lay div{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.lay b{display:block;font-size:13.5px;margin-bottom:4px}.lay code{font-size:12px}
+.lay p{font-size:12.5px;color:var(--mut);margin-top:6px}
+</style>
+<section id="espacamento" data-title="Espaçamento e layout|Spacing & layout">
+  <p class="flabel"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 6h10M1 3v6M11 3v6"/></svg>Foundations / Spacing</p>
+  <div class="frame">
+    <h2><span data-l="pt">Espaçamento e layout</span><span data-l="en">Spacing & layout</span></h2>
+    <p class="lead"><span data-l="pt">Base de 2px, com os passos mais usados em múltiplos de 4. O canvas usa uma grade de pontos de 22px como textura, não como grade de layout.</span><span data-l="en">A 2px base, with the most-used steps in multiples of 4. The canvas uses a 22px dot grid as texture, not as a layout grid.</span></p>
+    <h3><span data-l="pt">Escala</span><span data-l="en">Scale</span></h3>
+    <div class="sp" id="space"></div>
+    <h3><span data-l="pt">Layout e pontos de quebra</span><span data-l="en">Layout and breakpoints</span></h3>
+    <div class="lay">
+      <div><b><span data-l="pt">Largura do conteúdo</span><span data-l="en">Content width</span></b><code>max-width: 1120px</code><p><span data-l="pt">Seções centralizadas no canvas.</span><span data-l="en">Sections centered on the canvas.</span></p></div>
+      <div><b><span data-l="pt">Margem da página</span><span data-l="en">Page margin</span></b><code>max(4vw, 16px)</code><p><span data-l="pt">Nunca menos de 16px no celular.</span><span data-l="en">Never under 16px on mobile.</span></p></div>
+      <div><b><span data-l="pt">Respiro do frame</span><span data-l="en">Frame padding</span></b><code>clamp(24px, 4vw, 56px)</code><p><span data-l="pt">Topo maior quando há anotações.</span><span data-l="en">Larger top when annotations show.</span></p></div>
+      <div><b><span data-l="pt">Entre seções</span><span data-l="en">Between sections</span></b><code>56px</code><p><span data-l="pt">Cards dos cases: grade 2 colunas, gap 28px.</span><span data-l="en">Case cards: 2-column grid, 28px gap.</span></p></div>
+      <div><b>Breakpoints</b><code>860 · 760 · 700 · 560</code><p><span data-l="pt">860: hero e grades viram 1 coluna · 760: menu some · 700: anotações em linha · 560: seleção mais justa.</span><span data-l="en">860: hero and grids go 1 column · 760: menu hides · 700: inline annotations · 560: tighter selection.</span></p></div>
+      <div><b><span data-l="pt">Âncoras</span><span data-l="en">Anchors</span></b><code>scroll-padding-top: 72px</code><p><span data-l="pt">Compensa a barra fixa.</span><span data-l="en">Offsets the sticky bar.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.rgrid div{display:grid;gap:8px;justify-items:center;text-align:center;font-size:12.5px}
+.rgrid i{width:72px;height:56px;background:var(--sub);border:1.5px solid var(--sel)}
+.rgrid b{font-size:13px}.rgrid span{color:var(--mut)}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;padding:10px 4px}
+.egrid div{background:var(--frame);border-radius:8px;height:96px;display:grid;place-items:center;font-size:13px;font-weight:600;text-align:center}
+.egrid small{display:block;font-size:11.5px;color:var(--mut);font-weight:500;margin-top:4px;padding:0 10px}
+</style>
+<section id="raios" data-title="Raios e elevação|Radius & elevation">
+  <p class="flabel"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 11V6a5 5 0 0 1 5-5h5"/></svg>Foundations / Radius & elevation</p>
+  <div class="frame">
+    <h2><span data-l="pt">Raios e elevação</span><span data-l="en">Radius & elevation</span></h2>
+    <p class="lead"><span data-l="pt">Raios pequenos nos frames lembram a ferramenta de design; raios maiores ficam para o que é conversa (comentários) e pílulas.</span><span data-l="en">Small radii on frames echo the design tool; larger radii are reserved for conversation (comments) and pills.</span></p>
+    <h3><span data-l="pt">Raios</span><span data-l="en">Radius</span></h3>
+    <div class="rgrid" id="radius"></div>
+    <h3><span data-l="pt">Elevação</span><span data-l="en">Elevation</span></h3>
+    <div class="egrid">
+      <div style="box-shadow:0 0 0 1px var(--edge),0 2px 8px -4px rgb(0 0 0/.08)">E1 · Frame<small>0 0 0 1px edge, 0 2px 8px −4px</small></div>
+      <div style="box-shadow:0 2px 6px -2px rgb(0 0 0/.25);border:1px solid var(--line)">E2 · Token<small>0 2px 6px −2px / 25%</small></div>
+      <div style="box-shadow:0 8px 24px -12px rgb(0 0 0/.25)">E3 · <span data-l="pt">Comentário</span><span data-l="en">Comment</span><small>0 8px 24px −12px / 25%</small></div>
+      <div style="outline:1.5px solid var(--sel)">S · <span data-l="pt">Seleção</span><span data-l="en">Selection</span><small>outline 1.5px accent</small></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.mv{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:10px;cursor:pointer;background:none;color:inherit;font:inherit;text-align:left}
+.mv:hover{border-color:var(--sel)}
+.mv .track{height:26px;border-radius:6px;background:var(--sub);position:relative;overflow:hidden}
+.mv .dot{position:absolute;left:4px;top:4px;width:18px;height:18px;border-radius:5px;background:var(--sel)}
+.mv.go .dot{left:calc(100% - 22px)}
+.mv b{font-size:13.5px}.mv span{font-size:12px;color:var(--mut)}
+</style>
+<section id="movimento" data-title="Movimento|Motion">
+  <p class="flabel"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 9c3 0 3-6 6-6h4"/></svg>Foundations / Motion</p>
+  <div class="frame">
+    <h2><span data-l="pt">Movimento</span><span data-l="en">Motion</span></h2>
+    <p class="lead"><span data-l="pt">Um movimento com propósito por interação. Clique em cada exemplo para ver a curva. Com "reduzir movimento" ativo no sistema, todas as animações e transições são desligadas.</span><span data-l="en">One purposeful motion per interaction. Click each example to see the curve. With "reduce motion" on in the system, all animations and transitions are turned off.</span></p>
+    <div class="mgrid" id="motion"></div>
+  </div>
+</section>
+
+<style>
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.icons div{border:1px solid var(--line);border-radius:8px;padding:16px 10px;display:grid;justify-items:center;gap:10px;font-size:12px;color:var(--mut);text-align:center}
+.icons svg{width:24px;height:24px;color:var(--ink)}
+</style>
+<section id="icones" data-title="Ícones|Icons">
+  <p class="flabel"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="6" r="4.5"/></svg>Foundations / Icons</p>
+  <div class="frame">
+    <h2><span data-l="pt">Ícones</span><span data-l="en">Icons</span></h2>
+    <p class="lead"><span data-l="pt">SVG inline desenhados para o site, em grade de 12 ou 16px, traço de 1.4–1.8 e cor herdada do texto (currentColor). Nenhuma biblioteca externa.</span><span data-l="en">Inline SVGs drawn for the site, on a 12 or 16px grid, 1.4–1.8 stroke and color inherited from text (currentColor). No external library.</span></p>
+    <div class="icons">
+      <div><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 0v12M9 0v12M0 3h12M0 9h12"/></svg>Frame</div>
+      <div><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1" width="10" height="10" rx="2"/></svg><span data-l="pt">Seção</span><span data-l="en">Section</span></div>
+      <div><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 2h10v6H5l-3 3V8H1z"/></svg><span data-l="pt">Comentário</span><span data-l="en">Comment</span></div>
+      <div><svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg><span data-l="pt">Tema escuro</span><span data-l="en">Dark theme</span></div>
+      <div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="3" fill="currentColor" stroke="none"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg><span data-l="pt">Tema claro</span><span data-l="en">Light theme</span></div>
+      <div><svg viewBox="0 0 20 20" fill="currentColor" style="color:#e0457b"><path d="M2 1l15 7-6.5 2L8 17z"/></svg><span data-l="pt">Cursor</span><span data-l="en">Cursor</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* componentes: cópia fiel dos estilos do portfólio */
+.demo{border:1px dashed var(--line);border-radius:8px;padding:22px;background:var(--canvas) radial-gradient(var(--dot) 1px,transparent 1.2px) 0 0/16px 16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.demo.col{flex-direction:column;align-items:stretch}
+.spec{font-size:12.5px;color:var(--mut);margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.b{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;font:600 13.5px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.b.pri{background:var(--ink);color:var(--frame);border-color:var(--ink)}
+.b:hover,.b.h{border-color:var(--sel)}
+.navdemo{display:flex;gap:22px;background:var(--bar);padding:12px 18px;border-radius:6px;border:1px solid var(--line)}
+.navdemo a{text-decoration:none;font-size:15px;color:var(--mut);padding:6px 0;border-bottom:1.5px solid transparent}
+.navdemo a:hover{color:var(--ink)}.navdemo a.on{color:var(--ink);border-bottom-color:var(--sel)}
+.comp{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.comp li{border:1px dashed #9b7bff;color:var(--comp);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:500}
+.card{width:min(100%,380px)}
+.card .handle{font-size:12.5px;font-weight:500;color:var(--mut);margin:0 0 8px 2px;display:flex;gap:6px;align-items:center;min-height:28px}
+.card .handle i{width:9px;height:9px;border-radius:2px;background:var(--c)}
+.card .inner{background:var(--frame);border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--edge),0 2px 8px -4px rgb(0 0 0/.08);outline:1.5px solid transparent;transition:outline-color .2s}
+.card:hover .inner{outline-color:var(--sel)}
+.card .cov{display:block;aspect-ratio:12/7.8;overflow:hidden}
+.card .cov img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.card:hover .cov img{transform:scale(1.08);transition:transform .35s ease-out}
+.card .body{padding:18px 20px 20px}
+.card .meta{font-size:12.5px;color:var(--mut);font-weight:500}
+.card h4{font:700 19px/1.15 "Inter Tight",sans-serif;margin:6px 0 8px;letter-spacing:-.02em}
+.card p{color:var(--mut);font-size:14px}
+.kpi{display:inline-flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;margin-top:12px;background:color-mix(in srgb,var(--c) 12%,transparent);padding:6px 10px;border-radius:6px;font-size:13px;color:var(--mut)}
+.kpi b{color:var(--ink);font:700 16px "Inter Tight",sans-serif}
+.fr{background:var(--frame);border-radius:4px;box-shadow:0 0 0 1px var(--edge);padding:26px 30px;position:relative;outline:1.5px solid var(--sel);min-width:220px}
+.fr::before,.fr::after{content:"";position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid var(--sel);top:-5px;left:-5px}
+.fr::after{left:auto;right:-5px;top:auto;bottom:-5px}
+.fr.off{outline-color:transparent}.fr.off::before,.fr.off::after{display:none}
+.tok,.tagd,.sw{display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1 Inter,sans-serif;white-space:nowrap;border-radius:5px}
+.tok{background:var(--frame);color:var(--ink);border:1px solid var(--line);padding:4px 8px 4px 5px;box-shadow:0 2px 6px -2px rgb(0 0 0/.25)}
+.tok i{font:700 10px/1 "Inter Tight",sans-serif;font-style:normal;background:#9747ff;color:#fff;border-radius:3px;padding:3px 4px}
+.tagd{background:var(--sel);color:#fff;font-weight:600;padding:4px 8px}.tagd span{opacity:.8;font-weight:500}
+.sw{background:var(--frame);border:1px solid var(--line);padding:3px 8px 3px 4px;color:var(--ink)}
+.sw b{width:14px;height:14px;border-radius:3px;display:block;box-shadow:inset 0 0 0 1px rgb(127 127 127/.25)}
+.sw span{color:var(--mut);font-variant-numeric:tabular-nums}
+.you{display:flex;align-items:flex-start;gap:2px;animation:bob 2.6s ease-in-out infinite}
+.you svg{width:22px;height:22px;color:#e0457b;filter:drop-shadow(0 2px 3px rgb(0 0 0/.25))}
+.you span{background:#e0457b;color:#fff;font:600 12.5px Inter,sans-serif;padding:3px 10px;border-radius:999px;margin-top:16px;white-space:nowrap}
+@keyframes bob{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,4px)}}
+.cm{display:flex;gap:12px;max-width:520px}
+.pin{flex:none;width:40px;height:40px;border-radius:50% 50% 50% 4px;background:#7c5cff;color:#fff;display:grid;place-items:center;font:700 13px Inter,sans-serif}
+.bubble{background:var(--frame);border-radius:4px 14px 14px 14px;padding:16px 18px;box-shadow:0 8px 24px -12px rgb(0 0 0/.25),0 0 0 1px var(--edge);flex:1}
+.bubble strong{display:block;font-size:14px}.bubble .r{display:block;font-size:12.5px;color:var(--mut);margin-bottom:8px}
+.bubble p{font-size:14px;line-height:1.6}
+.bubble footer{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.fl{font-size:12.5px;font-weight:500;color:var(--mut);display:flex;gap:8px;align-items:center}.fl svg{width:12px;height:12px}
+.cgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:860px){.cgrid2{grid-template-columns:minmax(0,1fr)}}
+.cbox h3{margin-top:0!important}
+</style>
+<section id="componentes" data-title="Componentes|Components">
+  <p class="flabel"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 1l5 5-5 5-5-5z"/></svg>Components</p>
+  <div class="frame">
+    <h2><span data-l="pt">Componentes</span><span data-l="en">Components</span></h2>
+    <p class="lead"><span data-l="pt">Os blocos da interface, renderizados com os estilos reais do portfólio. Passe o mouse para ver os estados.</span><span data-l="en">The interface building blocks, rendered with the portfolio's real styles. Hover to see the states.</span></p>
+    <div class="cgrid2">
+      <div class="cbox"><h3><span data-l="pt">Botões</span><span data-l="en">Buttons</span></h3>
+        <div class="demo"><a class="b pri" href="#componentes">↗ <span data-l="pt">Primário</span><span data-l="en">Primary</span></a><a class="b" href="#componentes">↓ <span data-l="pt">Secundário</span><span data-l="en">Secondary</span></a><span class="b h">Hover</span></div>
+        <p class="spec"><span>min-height 40px</span><span>padding 0 14px</span><span>radius 8px</span><span>Inter 600 13.5px</span></p></div>
+      <div class="cbox"><h3><span data-l="pt">Navegação</span><span data-l="en">Navigation</span></h3>
+        <div class="demo"><div class="navdemo"><a href="#componentes" class="on"><span data-l="pt">Sobre</span><span data-l="en">About</span></a><a href="#componentes">Cases</a><a href="#componentes"><span data-l="pt">Contato</span><span data-l="en">Contact</span></a></div></div>
+        <p class="spec"><span><span data-l="pt">ativo: sublinhado 1.5px acento</span><span data-l="en">active: 1.5px accent underline</span></span><span>Inter 15px</span></p></div>
+      <div class="cbox"><h3><span data-l="pt">Seletor de tema e idioma</span><span data-l="en">Theme and language toggles</span></h3>
+        <div class="demo"><div class="modes" role="group" aria-label="Demo"><button type="button" data-mode="dark" aria-pressed="true" tabindex="-1"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg></button><button type="button" data-mode="light" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="3" fill="currentColor" stroke="none"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg></button></div><div class="lang"><button data-setlang="pt" aria-pressed="true" tabindex="-1">PT</button><button data-setlang="en" aria-pressed="false" tabindex="-1">EN</button></div></div>
+        <p class="spec"><span><span data-l="pt">segmentado 34×30px, item ativo elevado</span><span data-l="en">segmented 34×30px, raised active item</span></span><span><span data-l="pt">funcionam de verdade</span><span data-l="en">fully working</span></span></p></div>
+      <div class="cbox"><h3><span data-l="pt">Chip de competência</span><span data-l="en">Skill chip</span></h3>
+        <div class="demo"><ul class="comp"><li>◇ Design System</li><li>◇ Discovery</li><li>◇ UX/UI</li></ul></div>
+        <p class="spec"><span><span data-l="pt">borda tracejada = componente</span><span data-l="en">dashed border = component</span></span><span>radius 6px</span></p></div>
+      <div class="cbox"><h3>Frame</h3>
+        <div class="demo"><div><p class="fl" style="margin:0 0 8px 2px"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 0v12M9 0v12M0 3h12M0 9h12"/></svg>Frame / <span data-l="pt">selecionado</span><span data-l="en">selected</span></p><div class="fr"><span data-l="pt">Conteúdo</span><span data-l="en">Content</span></div></div><div><p class="fl" style="margin:0 0 8px 2px"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 0v12M9 0v12M0 3h12M0 9h12"/></svg>Frame / <span data-l="pt">padrão</span><span data-l="en">default</span></p><div class="fr off"><span data-l="pt">Conteúdo</span><span data-l="en">Content</span></div></div></div>
+        <p class="spec"><span><span data-l="pt">seleção: contorno 1.5px + alças 9px nos cantos</span><span data-l="en">selection: 1.5px outline + 9px corner handles</span></span><span><span data-l="pt">ativado por rolagem, clique no menu ou hover</span><span data-l="en">triggered by scroll, menu click or hover</span></span></p></div>
+      <div class="cbox"><h3><span data-l="pt">Anotações</span><span data-l="en">Annotations</span></h3>
+        <div class="demo col" style="align-items:flex-end"><span class="tok"><i>Aa</i>Heading/L · Inter Tight 700 · 40/42</span><span class="tagd"><span data-l="pt">Capa</span><span data-l="en">Cover</span> 546 × 355</span><div style="display:flex;gap:6px"><span class="sw"><b style="background:#0d99ff"></b>Accent <span>#0D99FF</span></span><span class="sw"><b style="background:#ff6600"></b><span>#FF6600</span></span></div></div>
+        <p class="spec"><span><span data-l="pt">token de texto, medida e cor</span><span data-l="en">text style, measure and color tokens</span></span><span><span data-l="pt">agrupadas no canto superior direito da seção</span><span data-l="en">grouped at the section's top right</span></span></p></div>
+      <div class="cbox"><h3><span data-l="pt">Card de case</span><span data-l="en">Case card</span></h3>
+        <div class="demo"><article class="card" style="--c:#ff6600"><p class="handle"><i></i>Turn2C Design System — 2026</p><div class="inner"><span class="cov"><img src="img/cover-turn2c.webp" alt=""></span><div class="body"><div class="meta">Turn2C · Design System · ERP</div><h4><span data-l="pt">678 componentes documentados</span><span data-l="en">678 documented components</span></h4><p><span data-l="pt">Título orientado a resultado, resumo e KPI.</span><span data-l="en">Outcome-led title, summary and KPI.</span></p><div class="kpi"><b>678 · 184</b><span data-l="pt">componentes e variáveis</span><span data-l="en">components and variables</span></div></div></div></article></div>
+        <p class="spec"><span><span data-l="pt">hover: contorno acento + zoom de 8% na capa</span><span data-l="en">hover: accent outline + 8% cover zoom</span></span><span>KPI: case color 12%</span></p></div>
+      <div class="cbox"><h3><span data-l="pt">Comentário (depoimento)</span><span data-l="en">Comment (testimonial)</span></h3>
+        <div class="demo"><div class="cm"><span class="pin">KB</span><div class="bubble"><strong><span data-l="pt">Nome da pessoa</span><span data-l="en">Person's name</span></strong><span class="r"><span data-l="pt">Cargo · Empresa</span><span data-l="en">Role · Company</span></span><p><span data-l="pt">Texto do depoimento, em até cinco ou seis linhas.</span><span data-l="en">Testimonial text, up to five or six lines.</span></p><footer><span><span data-l="pt">Nota de idioma</span><span data-l="en">Language note</span></span><span style="color:var(--sel);font-weight:600">LinkedIn ↗</span></footer></div></div></div>
+        <p class="spec"><span><span data-l="pt">pino com canto reto apontando para o balão</span><span data-l="en">pin with a square corner pointing to the bubble</span></span><span>radius 4 14 14 14</span></p></div>
+      <div class="cbox"><h3><span data-l="pt">Cursor "você"</span><span data-l="en">"You" cursor</span></h3>
+        <div class="demo"><span style="font:700 26px 'Inter Tight',sans-serif;letter-spacing:-.02em"><span data-l="pt">Título da seção</span><span data-l="en">Section title</span></span><span class="you" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 1l15 7-6.5 2L8 17z"/></svg><span><span data-l="pt">você</span><span data-l="en">you</span></span></span></div>
+        <p class="spec"><span><span data-l="pt">segue o título da seção ativa</span><span data-l="en">follows the active section title</span></span><span>spring .75s · bob 2.6s</span></p></div>
+      <div class="cbox"><h3>Toast</h3>
+        <div class="demo"><button class="b" type="button" id="toastbtn"><span data-l="pt">Mostrar toast</span><span data-l="en">Show toast</span></button></div>
+        <p class="spec"><span><span data-l="pt">confirmação de copiar e baixar</span><span data-l="en">copy and download confirmation</span></span><span><span data-l="pt">some em 3,2s</span><span data-l="en">hides after 3.2s</span></span></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;gap:2px;background:var(--canvas);border:1px solid var(--line);border-radius:8px;padding:3px;width:max-content;max-width:100%;overflow-x:auto;margin-bottom:14px}
+.tabs button{border:0;background:none;color:var(--mut);font:600 13px Inter,sans-serif;padding:0 14px;min-height:34px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--frame);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.25)}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px;color:var(--mut)}
+.codebar .acts{display:flex;gap:8px}
+.code{background:var(--sub);border:1px solid var(--line);border-radius:8px;padding:16px 18px;max-height:520px;overflow:auto;margin:0;font:500 12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;tab-size:2}
+.code .k{color:var(--comp)}.code .v{color:var(--sel)}.code .c{color:var(--mut)}
+.spec-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.spec-t th,.spec-t td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.spec-t th{font-size:12.5px;color:var(--mut);font-weight:600}
+.spec-t td:first-child{font-weight:600;white-space:nowrap}
+.spec-t code{font-size:11.5px}
+.tok-l{display:flex;flex-wrap:wrap;gap:4px}
+@media(max-width:700px){.spec-t thead{display:none}.spec-t tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.spec-t td{border:0;padding:3px 0}.spec-t td::before{content:attr(data-l2);display:block;font-size:11.5px;color:var(--mut);font-weight:600}}
+</style>
+<section id="referencia" data-title="Referência completa|Full reference">
+  <p class="flabel"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 3L1 6l3 3M8 3l3 3-3 3"/></svg>Handoff / Tokens & specs</p>
+  <div class="frame">
+    <h2><span data-l="pt">Referência completa</span><span data-l="en">Full reference</span></h2>
+    <p class="lead"><span data-l="pt">Tudo o que está nesta página, num lugar só e pronto para o desenvolvimento: tokens de cor dos dois temas, tipografia, espaçamento, raios, elevação e movimento, em CSS e em JSON no formato de Design Tokens (W3C), mais a especificação de cada componente. Os arquivos são gerados a partir dos mesmos dados usados nas seções acima.</span><span data-l="en">Everything on this page in one place, ready for development: color tokens for both themes, typography, spacing, radius, elevation and motion, in CSS and in Design Tokens (W3C) JSON, plus every component's spec. The files are generated from the same data used in the sections above.</span></p>
+    <div class="tabs" role="tablist" aria-label="Formato / Format">
+      <button role="tab" aria-selected="true" data-tab="css">CSS</button>
+      <button role="tab" aria-selected="false" data-tab="json">JSON · Design Tokens</button>
+      <button role="tab" aria-selected="false" data-tab="comp"><span data-l="pt">Componentes</span><span data-l="en">Components</span></button>
+    </div>
+    <div data-panel="css"><div class="codebar"><span id="css-n"></span><span class="acts"><button class="b" type="button" data-copycode="css"><span data-l="pt">Copiar</span><span data-l="en">Copy</span></button><a class="b" id="dl-css" download="klausbritto-tokens.css" data-umami-event="DS download" data-umami-event-formato="css">↓ tokens.css</a></span></div><pre class="code" id="code-css"></pre></div>
+    <div data-panel="json" hidden><div class="codebar"><span id="json-n"></span><span class="acts"><button class="b" type="button" data-copycode="json"><span data-l="pt">Copiar</span><span data-l="en">Copy</span></button><a class="b" id="dl-json" download="klausbritto-tokens.json" data-umami-event="DS download" data-umami-event-formato="json">↓ tokens.json</a></span></div><pre class="code" id="code-json"></pre></div>
+    <div data-panel="comp" hidden><div class="scroll"><table class="spec-t" id="spec"><thead><tr><th><span data-l="pt">Componente</span><span data-l="en">Component</span></th><th>Tokens</th><th><span data-l="pt">Medidas</span><span data-l="en">Measurements</span></th><th><span data-l="pt">Estados</span><span data-l="en">States</span></th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+</section>
+
+<style>
+.a11y{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.a11y div{border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.a11y b{display:block;font-size:14px;margin-bottom:6px}.a11y p{font-size:13.5px;color:var(--mut)}
+.focusdemo{margin-top:10px;outline:2px solid var(--sel);outline-offset:3px;border-radius:6px}
+</style>
+<section id="acessibilidade" data-title="Acessibilidade|Accessibility">
+  <p class="flabel"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="2.5" r="1.3"/><path d="M2 5h8M6 5v6M4 11l2-3 2 3"/></svg>Guidelines / Accessibility</p>
+  <div class="frame">
+    <h2><span data-l="pt">Acessibilidade</span><span data-l="en">Accessibility</span></h2>
+    <p class="lead"><span data-l="pt">Regras que valem para qualquer componente novo.</span><span data-l="en">Rules that apply to any new component.</span></p>
+    <div class="a11y">
+      <div><b><span data-l="pt">Foco visível</span><span data-l="en">Visible focus</span></b><p><span data-l="pt">Todo elemento interativo mostra o anel de foco ao navegar pelo teclado.</span><span data-l="en">Every interactive element shows the focus ring on keyboard navigation.</span></p><span class="b focusdemo">outline 2px · offset 3px</span></div>
+      <div><b><span data-l="pt">Contraste</span><span data-l="en">Contrast</span></b><p><span data-l="pt">Texto principal e secundário passam AA nos dois temas (veja a tabela em Cores).</span><span data-l="en">Primary and secondary text pass AA in both themes (see the table in Color).</span></p></div>
+      <div><b><span data-l="pt">Movimento reduzido</span><span data-l="en">Reduced motion</span></b><p><span data-l="pt">prefers-reduced-motion desliga animações, transições, a rolagem suave e o efeito da capa que segue o mouse.</span><span data-l="en">prefers-reduced-motion turns off animations, transitions, smooth scrolling and the mouse-following cover effect.</span></p></div>
+      <div><b><span data-l="pt">Idioma</span><span data-l="en">Language</span></b><p><span data-l="pt">A troca PT/EN atualiza o atributo lang da página, para leitores de tela pronunciarem certo.</span><span data-l="en">The PT/EN switch updates the page's lang attribute so screen readers pronounce correctly.</span></p></div>
+      <div><b><span data-l="pt">Decorativo fica oculto</span><span data-l="en">Decoration stays hidden</span></b><p><span data-l="pt">Anotações, cursor "você" e capas repetidas usam aria-hidden; os links têm texto próprio.</span><span data-l="en">Annotations, the "you" cursor and repeated covers use aria-hidden; links carry their own text.</span></p></div>
+      <div><b><span data-l="pt">Alvos de toque</span><span data-l="en">Touch targets</span></b><p><span data-l="pt">Botões com pelo menos 40px de altura; seletores com 30–36px e espaço entre si.</span><span data-l="en">Buttons at least 40px tall; toggles 30–36px with spacing between them.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<p style="text-align:center;font-size:12.5px;color:var(--mut)">© 2026 Klaus Britto · <a href="index.html" style="color:var(--sel);text-decoration:none"><span data-l="pt">Voltar ao portfólio</span><span data-l="en">Back to portfolio</span></a></p>
+</main>
+</div>
+
+<script src="assets/kb.js"></script>
+<script>
+{
+const {L,esc,CASES,toast}=KB;
+const $=id=>document.getElementById(id);
+const DARK={canvas:'#1e1e1e',dot:'#3b3b3b',frame:'#2c2c2c',bar:'#2c2c2c',ink:'#f2f2f2',mut:'#a8a8a8',line:'#3e3e3e',edge:'#383838',comp:'#b9a4ff',sel:'#0d99ff'};
+const LIGHT={canvas:'#ffffff',dot:'#d9d9d9',frame:'#ffffff',bar:'#ffffff',ink:'#1e1e1e',mut:'#6b6b6b',line:'#e6e6e6',edge:'#e6e6e6',comp:'#5b35e8',sel:'#0d99ff'};
+const CORE=[['canvas','Canvas',['Fundo da página e grade de pontos','Page background and dot grid']],['dot','Dot',['Pontos do canvas','Canvas dots']],['frame','Frame',['Frames, cards e balões','Frames, cards and bubbles']],['bar','Bar',['Barra de navegação','Navigation bar']],['ink','Ink',['Texto principal','Primary text']],['mut','Muted',['Texto secundário e rótulos','Secondary text and labels']],['line','Line',['Divisórias e bordas','Dividers and borders']],['edge','Edge',['Contorno dos frames','Frame outline']],['comp','Component',['Chips de competência','Skill chips']],['sel','Accent / Selection',['Seleção, foco, links','Selection, focus, links']]];
+const ACC=[['#e0457b','Cursor',['Cursor "você"','"You" cursor']],['#9747ff','Text style',['Ícone "Aa" dos tokens','"Aa" token icon']],['#9b7bff','Component border',['Borda tracejada dos chips','Chip dashed border']],['#7c5cff','Pin 1',['Avatar de comentário','Comment avatar']],['#ffffff','Handle',['Alças da seleção','Selection handles']]];
+const mode=()=>document.documentElement.dataset.mode==='light'?'light':'dark';
+const card=(name,a,b,desc,val)=>`<button class="swc" type="button" data-tok="${val}"><span class="chip"><span style="background:${a}"></span><span style="background:${b}"></span></span><span class="info"><b>${name}</b><small>${desc}</small><small>${a.toUpperCase()}${a!==b?' · '+b.toUpperCase():''}</small></span></button>`;
+function renderColors(){
+  const T=mode()==='light'?LIGHT:DARK;
+  $('sw-core').innerHTML=CORE.map(([k,n,d])=>card(n+' <code>--'+k+'</code>',DARK[k],LIGHT[k],L(d[0],d[1]),T[k])).join('');
+  $('sw-acc').innerHTML=ACC.map(([h,n,d])=>card(n,h,h,L(d[0],d[1]),h)).join('');
+  $('sw-case').innerHTML=CASES.map(c=>card(Array.isArray(c.name)?L(esc(c.name[0]),esc(c.name[1])):esc(c.name),c.color,c.color,L(esc(c.client[0]),esc(c.client[1])),c.color)).join('');
+}
+// contraste
+const lum=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const PAIRS=[['ink','canvas','Ink / Canvas',4.5],['ink','frame','Ink / Frame',4.5],['mut','canvas','Muted / Canvas',4.5],['mut','frame','Muted / Frame',4.5],['sel','canvas','Accent / Canvas',3],['sel','frame','Accent / Frame',3]];
+function renderContrast(){
+  const rows=[];[['dark',DARK],['light',LIGHT]].forEach(([t,T])=>PAIRS.forEach(([a,b,n,min])=>{const r=ratio(T[a],T[b]);const aa=r>=4.5,ui=r>=3;rows.push(`<tr><td>${n}</td><td>${t==='dark'?L('Escuro','Dark'):L('Claro','Light')}</td><td class="n">${r.toFixed(2).replace('.',document.documentElement.dataset.lang==='en'?'.':',')}:1</td><td><span class="ok ${(min===4.5?aa:ui)?'':'lo'}">${aa?'AA':ui?(min===3?'AA UI':'AA '+L('grande','large')):L('abaixo','below')}${r>=7?' · AAA':''}</span></td></tr>`)}));
+  $('contrast').querySelector('tbody').innerHTML=rows.join('');
+}
+// tipografia: amostras com os estilos reais
+const TYPE=[
+ ['Display/XL','font:800 clamp(48px,7vw,92px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em','Klaus Britto',['Nome no topo','Hero name']],
+ ['Display/L','font:800 clamp(40px,6vw,72px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em',['Vamos conversar?',"Let's talk?"],['Título do contato','Contact title']],
+ ['Heading/L','font:700 clamp(28px,3.4vw,40px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em',['Estudos de caso','Case studies'],['Títulos de seção','Section titles']],
+ ['Number/L','font:800 clamp(34px,3.84vw,49px)/.9 "Inter Tight",sans-serif;letter-spacing:-.04em','14+ · 20+',['Métricas do topo','Hero metrics']],
+ ['Heading/M','font:700 20px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em',['Título do card','Card title'],['Títulos dos cards','Card titles']],
+ ['Subtitle','font:600 clamp(18px,2vw,22px)/1.3 "Inter Tight",sans-serif',['Especialista UX/UI e Product Designer','UX/UI Specialist & Product Designer'],['Cargo no topo','Hero role']],
+ ['Heading/S','font:700 17px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em',['Liderança de design','Design leadership'],['Títulos dos pilares','Pillar titles']],
+ ['Body/L','font:400 18px/1.5 Inter,sans-serif',['Parágrafo de abertura','Opening paragraph'],['Primeiro parágrafo do Sobre','First About paragraph']],
+ ['Body/M','font:400 15.5px/1.6 Inter,sans-serif',['Texto padrão do site e da interface.','Default site and interface text.'],['Texto base','Base text']],
+ ['Body/S','font:400 14.5px/1.65 Inter,sans-serif',['Resumos dos cards e depoimentos.','Card summaries and testimonials.'],['Cards e depoimentos','Cards and testimonials']],
+ ['Label','font:600 13.5px/1.2 Inter,sans-serif',['Abrir case · Baixar HTML','Open case · Download HTML'],['Botões','Buttons']],
+ ['Caption','font:500 12.5px/1.3 Inter,sans-serif',['Seção / Cases','Section / Cases'],['Rótulos de frame e metadados','Frame labels and metadata']],
+ ['Micro','font:500 11.5px/1 Inter,sans-serif','Heading/L · Inter Tight 700 · 40/42',['Anotações','Annotations']]
+];
+function renderType(){
+  $('typ').innerHTML=TYPE.map(([n,css,smp,use],i)=>`<div class="trow"><div class="spec"><b>${n}</b><span id="ts${i}"></span><span>${L(use[0],use[1])}</span></div><div class="smp" style='${css}' id="tx${i}">${Array.isArray(smp)?L(smp[0],smp[1]):smp}</div></div>`).join('');
+  measureType();
+}
+function measureType(){TYPE.forEach((t,i)=>{const el=$('tx'+i);if(!el)return;const cs=getComputedStyle(el);$('ts'+i).textContent=`${cs.fontFamily.split(',')[0].replace(/["']/g,'')} ${cs.fontWeight} · ${Math.round(parseFloat(cs.fontSize))}/${Math.round(parseFloat(cs.lineHeight))}px`})}
+// espaçamento, raios, movimento
+$('space').innerHTML=[2,4,6,8,12,14,16,18,22,24,28,32,40,56].map(v=>`<div class="sprow"><b>space-${v}</b><span>${v}px</span><i style="width:${v*4}px;max-width:100%"></i></div>`).join('');
+const RAD=[[3,['Ícone Aa','Aa icon']],[4,['Frame','Frame']],[5,['Token','Token']],[6,['Card, chip','Card, chip']],[8,['Botão, bloco','Button, block']],[10,['Toast','Toast']],[14,['Comentário','Comment']],[999,['Pílula, avatar','Pill, avatar']]];
+$('radius').innerHTML=RAD.map(([r,u])=>`<div><i style="border-radius:${r===999?'999px':r+'px'}"></i><b>${r===999?'999px':r+'px'}</b><span>${L(u[0],u[1])}</span></div>`).join('');
+const MOT=[['.2s ease',['Cor no hover e nos links','Hover and link color'],'transform .2s ease'],['.3s ease',['Contorno da seleção','Selection outline'],'transform .3s ease'],['.35s ease-out',['Anotações e zoom da capa','Annotations and cover zoom'],'transform .35s ease-out'],['.7s cubic-bezier(.2,.8,.2,1)',['Capa voltando ao lugar','Cover settling back'],'transform .7s cubic-bezier(.2,.8,.2,1)'],['.75s cubic-bezier(.34,1.35,.5,1)',['Cursor "você" (mola)','"You" cursor (spring)'],'transform .75s cubic-bezier(.34,1.35,.5,1)']];
+$('motion').innerHTML=MOT.map(([n,u,tr])=>`<button class="mv" type="button"><span class="track"><span class="dot" style="transition:left ${tr.replace('transform ','')}"></span></span><b>${n}</b><span>${L(u[0],u[1])}</span></button>`).join('');
+$('motion').addEventListener('click',e=>{const m=e.target.closest('.mv');if(m)m.classList.toggle('go')});
+$('toastbtn').addEventListener('click',()=>toast(KB.t('Toast de exemplo: arquivo salvo.','Example toast: file saved.')));
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-tok]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.tok.toUpperCase())}catch(err){}toast(b.dataset.tok.toUpperCase()+' '+KB.t('copiado','copied'))});
+
+// referência completa: CSS, JSON e especificação dos componentes
+const SPACE=[2,4,6,8,12,14,16,18,22,24,28,32,40,56];
+const RADII={xs:3,frame:4,token:5,sm:6,md:8,toast:10,comment:14,pill:999};
+const SHADOW={e1:'0 0 0 1px var(--edge), 0 2px 8px -4px rgb(0 0 0 / .08)',e2:'0 2px 6px -2px rgb(0 0 0 / .25)',e3:'0 8px 24px -12px rgb(0 0 0 / .25)',selection:'0 0 0 1.5px var(--sel)'};
+const MOTION={fast:['.2s','ease'],base:['.3s','ease'],enter:['.35s','ease-out'],settle:['.7s','cubic-bezier(.2,.8,.2,1)'],spring:['.75s','cubic-bezier(.34,1.35,.5,1)']};
+const TYPE_T=[['display-xl','Inter Tight',800,'clamp(48px, 7vw, 92px)',1.05,'-.02em'],['display-l','Inter Tight',800,'clamp(40px, 6vw, 72px)',1.05,'-.02em'],['heading-l','Inter Tight',700,'clamp(28px, 3.4vw, 40px)',1.05,'-.02em'],['number-l','Inter Tight',800,'clamp(34px, 3.84vw, 49px)',.9,'-.04em'],['heading-m','Inter Tight',700,'20px',1.1,'-.02em'],['subtitle','Inter Tight',600,'clamp(18px, 2vw, 22px)',1.3,'0'],['heading-s','Inter Tight',700,'17px',1.1,'-.02em'],['body-l','Inter',400,'18px',1.5,'0'],['body-m','Inter',400,'15.5px',1.6,'0'],['body-s','Inter',400,'14.5px',1.65,'0'],['label','Inter',600,'13.5px',1.2,'0'],['caption','Inter',500,'12.5px',1.3,'0'],['micro','Inter',500,'11.5px',1,'0']];
+const ACCENTS={cursor:'#e0457b','text-style':'#9747ff','component-border':'#9b7bff',pin:'#7c5cff',handle:'#ffffff'};
+const keys=Object.keys(DARK);
+function buildCSS(){
+  const ln=[];ln.push('/* Klaus Britto · Design System v1.0 · klausbritto.com */','','/* Cor · tema escuro (padrão) */',':root, :root[data-mode="dark"] {','  color-scheme: dark;');
+  keys.forEach(k=>ln.push(`  --${k}: ${DARK[k]};`));ln.push('}','','/* Cor · tema claro */',':root[data-mode="light"] {','  color-scheme: light;');
+  keys.forEach(k=>{if(LIGHT[k]!==DARK[k]||k==='sel')ln.push(`  --${k}: ${LIGHT[k]};`)});ln.push('}','',':root {','  /* Acentos */');
+  Object.entries(ACCENTS).forEach(([k,v])=>ln.push(`  --accent-${k}: ${v};`));
+  ln.push('','  /* Cores dos cases */');CASES.forEach(c=>ln.push(`  --case-${c.id}: ${c.color};`));
+  ln.push('','  /* Tipografia */','  --font-display: "Inter Tight", Inter, sans-serif;','  --font-text: Inter, system-ui, sans-serif;');
+  TYPE_T.forEach(([n,f,w,sz,lh,ls])=>ln.push(`  --type-${n}: ${w} ${sz}/${lh} ${f==='Inter'?'var(--font-text)':'var(--font-display)'};${ls!=='0'?'  /* tracking '+ls+' */':''}`));
+  ln.push('','  /* Espaçamento */');SPACE.forEach(v=>ln.push(`  --space-${v}: ${v}px;`));
+  ln.push('','  /* Raios */');Object.entries(RADII).forEach(([k,v])=>ln.push(`  --radius-${k}: ${v}px;`));
+  ln.push('','  /* Elevação */');Object.entries(SHADOW).forEach(([k,v])=>ln.push(`  --shadow-${k}: ${v};`));
+  ln.push('','  /* Movimento */');Object.entries(MOTION).forEach(([k,[d,e]])=>ln.push(`  --motion-${k}: ${d} ${e};`));
+  ln.push('','  /* Layout */','  --content-max: 1120px;','  --page-margin: max(4vw, 16px);','  --frame-padding: clamp(24px, 4vw, 56px);','  --section-gap: 56px;','  --focus-ring: 2px solid var(--sel);','}','','@media (prefers-reduced-motion: reduce) {','  *, *::before, *::after { animation: none !important; transition: none !important; }','}');
+  return ln.join('\n');
+}
+function buildJSON(){
+  const col={};keys.forEach(k=>col[k]={$type:'color',$value:DARK[k],$extensions:{'mode.light':LIGHT[k]}});
+  const o={$description:'Klaus Britto · Design System v1.0',color:{...col,accent:Object.fromEntries(Object.entries(ACCENTS).map(([k,v])=>[k,{$type:'color',$value:v}])),case:Object.fromEntries(CASES.map(c=>[c.id,{$type:'color',$value:c.color}]))},
+   fontFamily:{display:{$type:'fontFamily',$value:['Inter Tight','Inter','sans-serif']},text:{$type:'fontFamily',$value:['Inter','system-ui','sans-serif']}},
+   typography:Object.fromEntries(TYPE_T.map(([n,f,w,sz,lh,ls])=>[n,{$type:'typography',$value:{fontFamily:f==='Inter'?'{fontFamily.text}':'{fontFamily.display}',fontWeight:w,fontSize:sz,lineHeight:lh,letterSpacing:ls}}])),
+   space:Object.fromEntries(SPACE.map(v=>[String(v),{$type:'dimension',$value:v+'px'}])),
+   radius:Object.fromEntries(Object.entries(RADII).map(([k,v])=>[k,{$type:'dimension',$value:v+'px'}])),
+   shadow:Object.fromEntries(Object.entries(SHADOW).map(([k,v])=>[k,{$type:'shadow',$value:v}])),
+   motion:Object.fromEntries(Object.entries(MOTION).map(([k,[d,e]])=>[k,{$type:'transition',$value:{duration:d,timingFunction:e}}]))};
+  return JSON.stringify(o,null,2);
+}
+const hl=(t,kind)=>esc(t).replace(kind==='css'?/(\/\*.*?\*\/)/g:/("\$?[\w.-]+")(?=:)/g,kind==='css'?'<span class="c">$1</span>':'<span class="k">$1</span>').replace(kind==='css'?/(--[\w-]+)(?=:)/g:/(#[0-9a-fA-F]{6})/g,kind==='css'?'<span class="k">$1</span>':'<span class="v">$1</span>');
+const CODE={css:buildCSS(),json:buildJSON()};
+['css','json'].forEach(k=>{$('code-'+k).innerHTML=hl(CODE[k],k);try{$('dl-'+k).href=URL.createObjectURL(new Blob([CODE[k]],{type:k==='css'?'text/css':'application/json'}))}catch(e){}});
+function counts(){const n=CODE.css.split('\n').filter(l=>/^\s+--/.test(l)).length;$('css-n').textContent=KB.t(`${n} variáveis CSS`,`${n} CSS variables`);$('json-n').textContent=KB.t('Formato W3C Design Tokens · valor do tema claro em $extensions','W3C Design Tokens format · light theme value in $extensions')}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab)}));
+document.querySelectorAll('[data-copycode]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(CODE[b.dataset.copycode]);toast(KB.t('Código copiado.','Code copied.'))}catch(e){toast(KB.t('Não foi possível copiar.','Could not copy.'))}}));
+const SPEC=[
+ [['Botão primário','Primary button'],['ink','frame','sel'],'h 40 · px 14 · r 8 · Label 13.5/600',['padrão, hover (borda acento), foco','default, hover (accent border), focus']],
+ [['Botão secundário','Secondary button'],['line','ink','sel'],'h 40 · px 14 · r 8 · borda 1px',['padrão, hover, foco','default, hover, focus']],
+ [['Barra de navegação','Navigation bar'],['bar','line','mut','ink','sel'],'py 14 · px max(4vw,16) · gap 22 · Inter 15',['link, hover, ativo (sublinhado 1.5px)','link, hover, active (1.5px underline)']],
+ [['Seletor de tema','Theme toggle'],['canvas','line','frame','mut','ink'],'item 34×30 · r 6 · ícone 16',['ativo elevado, hover','raised active, hover']],
+ [['Seletor de idioma','Language toggle'],['mut','ink'],'alvo 30×36 · Inter 500 15',['ativo sublinhado','underlined active']],
+ [['Frame','Frame'],['frame','edge','sel'],'r 4 · padding clamp(24,4vw,56) · E1',['padrão, selecionado (contorno 1.5 + alças 9×9)','default, selected (1.5 outline + 9×9 handles)']],
+ [['Rótulo de frame','Frame label'],['mut'],'Caption 12.5/500 · ícone 12',['estático','static']],
+ [['Card de case','Case card'],['frame','edge','sel','case-*'],'capa 12:7.8 · body 20/22 · r 6',['hover: contorno + zoom 8% e paralaxe da capa','hover: outline + 8% zoom and cover parallax']],
+ [['KPI','KPI'],['case-* 12%','ink','mut'],'px 10 · py 6 · r 6 · Inter Tight 700 16',['estático','static']],
+ [['Chip de competência','Skill chip'],['comp','accent-component-border'],'px 12 · py 6 · r 6 · borda tracejada',['estático','static']],
+ [['Token de texto','Text style token'],['frame','line','accent-text-style'],'Micro 11.5 · px 8 · r 5 · E2',['visível com a seção selecionada','visible when section is selected']],
+ [['Tag de medida','Measure tag'],['sel'],'Micro 11.5/600 · px 8 · r 4',['valores lidos ao vivo','live values']],
+ [['Amostra de cor','Color swatch'],['frame','line','mut'],'cor 14×14 · r 3',['valores lidos ao vivo','live values']],
+ [['Comentário','Comment'],['frame','mut','line','sel'],'pino 40 · balão r 4/14/14/14 · E3',['estático','static']],
+ [['Cursor "você"','"You" cursor'],['accent-cursor'],'seta 22 · pílula Caption 12.5/600',['segue o título ativo (mola .75s)','follows active title (.75s spring)']],
+ [['Toast','Toast'],['ink','canvas'],'px 18 · py 12 · r 10 · bottom 24',['entra 16px, some em 3,2s','slides 16px, hides after 3.2s']],
+ [['Link do Design System','Design System link'],['frame','edge','comp','sel'],'max 560 · px 18 · py 14 · r 6',['hover: contorno + seta avança 3px','hover: outline + arrow moves 3px']]
+];
+function renderSpec(){const h=[KB.t('Componente','Component'),'Tokens',KB.t('Medidas','Measurements'),KB.t('Estados','States')];$('spec').querySelector('tbody').innerHTML=SPEC.map(([n,t,m,st])=>`<tr><td data-l2="${h[0]}">${L(n[0],n[1])}</td><td data-l2="${h[1]}"><span class="tok-l">${t.map(x=>`<code>${esc('--'+x)}</code>`).join('')}</span></td><td data-l2="${h[2]}">${esc(m)}</td><td data-l2="${h[3]}">${L(st[0],st[1])}</td></tr>`).join('')}
+renderSpec();counts();document.addEventListener('kb:lang',()=>{renderSpec();counts()});
+
+// índice e seleção do frame em foco
+const secs=[...document.querySelectorAll('main>section')];
+$('toc').insertAdjacentHTML('beforeend',secs.map(s=>{const [pt,en]=s.dataset.title.split('|');return `<a href="#${s.id}" data-sec="${s.id}">${L(pt,en)}</a>`}).join(''));
+const links=[...document.querySelectorAll('#toc a')];
+function current(){if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)return secs[secs.length-1].id;let id=secs[0].id;for(const s of secs)if(s.getBoundingClientRect().top<=140)id=s.id;return id}
+let hov=null;
+function mark(){const id=hov||current();links.forEach(a=>a.classList.toggle('on',a.dataset.sec===id));secs.forEach(s=>s.querySelector('.frame').classList.toggle('sel',s.id===id))}
+addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)secs.forEach(s=>{s.addEventListener('mouseenter',()=>{hov=s.id;mark()});s.addEventListener('mouseleave',()=>{if(hov===s.id){hov=null;mark()}})});
+
+// tema (mesma chave do portfólio)
+function setMode(v){document.documentElement.dataset.mode=v;document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===v));try{localStorage.setItem('kb-mode',v)}catch(e){}renderColors()}
+let m0='dark';try{m0=localStorage.getItem('kb-mode')||'dark'}catch(e){}
+document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+document.addEventListener('kb:lang',()=>{renderColors();renderContrast();renderType()});
+addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(measureType,80)});
+setMode(m0);renderContrast();renderType();mark();
+KB.initLang();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measureType);
+}
+</script>
+</body>
+</html>
