@@ -249,7 +249,7 @@ $('pillars').innerHTML=PILLARS.map(p=>`<div class="pl"><h3>${L(p.t[0],p.t[1])}</
 $('brands').textContent=BRANDS.join(' · ');
 $('tools').textContent=TOOLS.join(' · ');
 $('caselist').innerHTML=CASES.map(c=>`<article class="card" style="--c:${c.color}">
-  <p class="handle"><i></i>${esc(c.name)}${c.year?' — '+c.year:''}</p>
+  <p class="handle"><i></i>${Array.isArray(c.name)?L(esc(c.name[0]),esc(c.name[1])):esc(c.name)}${c.year?' — '+c.year:''}</p>
   <div class="inner"><a class="cov" href="cases/${c.file}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${c.img}" alt="" loading="lazy"></a>
   <div class="body"><div class="meta">${L(esc(c.client[0]),esc(c.client[1]))} · ${L(esc(c.tags[0]),esc(c.tags[1]))}</div>
   <h3>${L(esc(c.outcome[0]),esc(c.outcome[1]))}</h3><p>${L(esc(c.sum[0]),esc(c.sum[1]))}</p>
