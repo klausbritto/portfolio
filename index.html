@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="img/icons/favicon-16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icons/favicon-192.png">
 <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ba9d5c28-4b38-4f20-bfba-279bce9f85fe" data-domains="klausbritto.com"></script>
 <meta name="claude:search" content="Portfólio de designer UX/UI em página única que imita uma área de trabalho de ferramenta de design: canvas pontilhado, frames com rótulo, navegação superior simples, números em destaque e comentários como depoimentos. Os cases abrem em nova aba ou baixam em HTML. Bilíngue PT/EN.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -73,8 +74,8 @@ section[data-frame].sel::after{left:auto;right:-21px;top:auto;bottom:-21px}
     <li><a href="#recomendacoes" data-sec="recomendacoes"><span data-l="pt">Recomendações</span><span data-l="en">Recommendations</span></a></li>
     <li><a href="#contato" data-sec="contato"><span data-l="pt">Contato</span><span data-l="en">Contact</span></a></li>
   </ul>
-  <div class="modes" role="group" aria-label="Tema / Theme"><button type="button" data-mode="dark" aria-pressed="true" aria-label="Tema escuro / Dark theme" title="Escuro / Dark"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg></button><button type="button" data-mode="light" aria-pressed="false" aria-label="Tema claro / Light theme" title="Claro / Light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="3" fill="currentColor" stroke="none"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg></button></div>
-  <div class="lang" role="group" aria-label="Idioma / Language"><button data-setlang="pt" aria-pressed="true">PT</button><button data-setlang="en" aria-pressed="false">EN</button></div>
+  <div class="modes" role="group" aria-label="Tema / Theme"><button type="button" data-mode="dark" aria-pressed="true" data-umami-event="Tema" data-umami-event-tema="escuro" aria-label="Tema escuro / Dark theme" title="Escuro / Dark"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg></button><button type="button" data-mode="light" aria-pressed="false" data-umami-event="Tema" data-umami-event-tema="claro" aria-label="Tema claro / Light theme" title="Claro / Light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="3" fill="currentColor" stroke="none"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg></button></div>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button data-setlang="pt" aria-pressed="true" data-umami-event="Idioma" data-umami-event-idioma="pt">PT</button><button data-setlang="en" aria-pressed="false" data-umami-event="Idioma" data-umami-event-idioma="en">EN</button></div>
 </div></header>
 
 <main class="board">
@@ -208,8 +209,8 @@ section[data-frame].sel::after{left:auto;right:-21px;top:auto;bottom:-21px}
   <div class="frame contact" data-frame>
     <h2><span data-l="pt">Vamos conversar?</span><span data-l="en">Let's talk?</span></h2>
     <p><span data-l="pt">Fique à vontade para entrar em contato — sobre design, inovação, experiências, tendências ou parcerias.</span><span data-l="en">Feel free to reach out — about design, innovation, experiences, trends or partnerships.</span></p>
-    <div class="mail"><a href="mailto:klausbritto@gmail.com">klausbritto@gmail.com</a><button class="b" type="button" data-copy="klausbritto@gmail.com" style="background:none;color:var(--ink);cursor:pointer"><span data-l="pt">Copiar</span><span data-l="en">Copy</span></button></div>
-    <div class="soc"><a class="b" href="https://www.linkedin.com/in/klausbritto" target="_blank" rel="noopener">LinkedIn ↗</a><a class="b" href="https://www.behance.net/klausbritto" target="_blank" rel="noopener">Behance ↗</a></div>
+    <div class="mail"><a href="mailto:klausbritto@gmail.com" data-umami-event="Contato" data-umami-event-canal="email">klausbritto@gmail.com</a><button class="b" type="button" data-copy="klausbritto@gmail.com" data-umami-event="Contato" data-umami-event-canal="copiar-email" style="background:none;color:var(--ink);cursor:pointer"><span data-l="pt">Copiar</span><span data-l="en">Copy</span></button></div>
+    <div class="soc"><a class="b" href="https://www.linkedin.com/in/klausbritto" target="_blank" rel="noopener" data-umami-event="Contato" data-umami-event-canal="linkedin">LinkedIn ↗</a><a class="b" href="https://www.behance.net/klausbritto" target="_blank" rel="noopener" data-umami-event="Contato" data-umami-event-canal="behance">Behance ↗</a></div>
   </div>
   <p class="foot" style="margin-top:18px">© 2026 Klaus Britto</p>
 </section>
@@ -255,7 +256,7 @@ $('brands').textContent=BRANDS.join(' · ');
 $('tools').textContent=TOOLS.join(' · ');
 $('caselist').innerHTML=CASES.map(c=>`<article class="card" style="--c:${c.color}">
   <p class="handle"><i></i>${Array.isArray(c.name)?L(esc(c.name[0]),esc(c.name[1])):esc(c.name)}${c.year?' — '+c.year:''}</p>
-  <div class="inner"><a class="cov" href="cases/${c.file}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${c.img}" alt="" loading="lazy"></a>
+  <div class="inner"><a class="cov" href="cases/${c.file}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-umami-event="Abrir case" data-umami-event-case="${c.id}" data-umami-event-origem="capa"><img src="${c.img}" alt="" loading="lazy"></a>
   <div class="body"><div class="meta">${L(esc(c.client[0]),esc(c.client[1]))} · ${L(esc(c.tags[0]),esc(c.tags[1]))}</div>
   <h3>${L(esc(c.outcome[0]),esc(c.outcome[1]))}</h3><p>${L(esc(c.sum[0]),esc(c.sum[1]))}</p>
   <div class="kpi"><b>${L(c.kpi[0],c.kpi[1])}</b>${c.kpiL[0]?L(c.kpiL[0],c.kpiL[1]):''}</div>
