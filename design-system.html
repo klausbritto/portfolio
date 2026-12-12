@@ -396,6 +396,12 @@ main>section{margin-bottom:48px;scroll-margin-top:84px}
 .tabs button[aria-selected=true]{background:var(--frame);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.25)}
 .codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px;color:var(--mut)}
 .codebar .acts{display:flex;gap:8px}
+.codebar{min-height:40px;flex-wrap:nowrap}.codebar>span:first-child{flex:1;min-width:0;line-height:1.35}.codebar .acts{flex:none}
+.specbox{background:var(--sub);border:1px solid var(--line);border-radius:8px;height:520px;overflow:auto;overscroll-behavior:contain}
+.specbox .spec-t th{position:sticky;top:0;z-index:1;background:var(--sub);box-shadow:inset 0 -1px 0 var(--line)}
+.specbox .spec-t th,.specbox .spec-t td{padding-left:14px;padding-right:14px}
+.specbox .spec-t tr:last-child td{border-bottom:0}
+@media(max-width:700px){.specbox .spec-t tr{padding:10px 14px}.specbox .spec-t td{padding:3px 0}}
 .code{background:var(--sub);border:1px solid var(--line);border-radius:8px;padding:16px 18px;max-height:520px;overflow:auto;margin:0;font:500 12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;tab-size:2}
 .code .k{color:var(--comp)}.code .v{color:var(--sel)}.code .c{color:var(--mut)}
 .spec-t{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -418,7 +424,7 @@ main>section{margin-bottom:48px;scroll-margin-top:84px}
     </div>
     <div data-panel="css"><div class="codebar"><span id="css-n"></span><span class="acts"><button class="b" type="button" data-copycode="css"><span data-l="pt">Copiar</span><span data-l="en">Copy</span></button><a class="b" id="dl-css" download="klausbritto-tokens.css" data-umami-event="DS download" data-umami-event-formato="css">↓ tokens.css</a></span></div><pre class="code" id="code-css"></pre></div>
     <div data-panel="json" hidden><div class="codebar"><span id="json-n"></span><span class="acts"><button class="b" type="button" data-copycode="json"><span data-l="pt">Copiar</span><span data-l="en">Copy</span></button><a class="b" id="dl-json" download="klausbritto-tokens.json" data-umami-event="DS download" data-umami-event-formato="json">↓ tokens.json</a></span></div><pre class="code" id="code-json"></pre></div>
-    <div data-panel="comp" hidden><div class="scroll"><table class="spec-t" id="spec"><thead><tr><th><span data-l="pt">Componente</span><span data-l="en">Component</span></th><th>Tokens</th><th><span data-l="pt">Medidas</span><span data-l="en">Measurements</span></th><th><span data-l="pt">Estados</span><span data-l="en">States</span></th></tr></thead><tbody></tbody></table></div></div>
+    <div data-panel="comp" hidden><div class="codebar"><span id="comp-n"></span></div><div class="specbox"><table class="spec-t" id="spec"><thead><tr><th><span data-l="pt">Componente</span><span data-l="en">Component</span></th><th>Tokens</th><th><span data-l="pt">Medidas</span><span data-l="en">Measurements</span></th><th><span data-l="pt">Estados</span><span data-l="en">States</span></th></tr></thead><tbody></tbody></table></div></div>
   </div>
 </section>
 
@@ -540,10 +546,10 @@ function buildJSON(){
    motion:Object.fromEntries(Object.entries(MOTION).map(([k,[d,e]])=>[k,{$type:'transition',$value:{duration:d,timingFunction:e}}]))};
   return JSON.stringify(o,null,2);
 }
-const hl=(t,kind)=>esc(t).replace(kind==='css'?/(\/\*.*?\*\/)/g:/("\$?[\w.-]+")(?=:)/g,kind==='css'?'<span class="c">$1</span>':'<span class="k">$1</span>').replace(kind==='css'?/(--[\w-]+)(?=:)/g:/(#[0-9a-fA-F]{6})/g,kind==='css'?'<span class="k">$1</span>':'<span class="v">$1</span>');
+const hl=(t,kind)=>esc(t).replace(kind==='css'?/(\/\*.*?\*\/)/g:/(&quot;\$?[\w.-]+&quot;)(?=:)/g,kind==='css'?'<span class="c">$1</span>':'<span class="k">$1</span>').replace(kind==='css'?/(--[\w-]+)(?=:)/g:/(#[0-9a-fA-F]{6})/g,kind==='css'?'<span class="k">$1</span>':'<span class="v">$1</span>');
 const CODE={css:buildCSS(),json:buildJSON()};
 ['css','json'].forEach(k=>{$('code-'+k).innerHTML=hl(CODE[k],k);try{$('dl-'+k).href=URL.createObjectURL(new Blob([CODE[k]],{type:k==='css'?'text/css':'application/json'}))}catch(e){}});
-function counts(){const n=CODE.css.split('\n').filter(l=>/^\s+--/.test(l)).length;$('css-n').textContent=KB.t(`${n} variáveis CSS`,`${n} CSS variables`);$('json-n').textContent=KB.t('Formato W3C Design Tokens · valor do tema claro em $extensions','W3C Design Tokens format · light theme value in $extensions')}
+function counts(){const n=CODE.css.split('\n').filter(l=>/^\s+--/.test(l)).length;$('css-n').textContent=KB.t(`${n} variáveis CSS`,`${n} CSS variables`);$('json-n').textContent=KB.t('W3C Design Tokens · tema claro em $extensions','W3C Design Tokens · light theme in $extensions');if($('comp-n'))$('comp-n').textContent=KB.t(`${SPEC.length} componentes`,`${SPEC.length} components`)}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab)}));
 document.querySelectorAll('[data-copycode]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(CODE[b.dataset.copycode]);toast(KB.t('Código copiado.','Code copied.'))}catch(e){toast(KB.t('Não foi possível copiar.','Could not copy.'))}}));
 const SPEC=[
