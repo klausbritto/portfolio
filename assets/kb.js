@@ -76,7 +76,7 @@ function initDownloads(){
  });
  document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);toast(t('E-mail copiado.','Email copied.'))}catch(err){toast(b.dataset.copy)}});
 }
-const caseLinks=(c,cls)=>`<a class="${cls[0]}" href="cases/${c.file}" target="_blank" rel="noopener" data-umami-event="Abrir case" data-umami-event-case="${c.id}">${L('Abrir case','Open case')} ↗</a><a class="${cls[1]}" href="cases/${c.file}" download="${c.file}" data-dl="${c.file}" data-umami-event="Baixar case" data-umami-event-case="${c.id}">${L('Baixar HTML','Download HTML')} ↓</a>`;
+const caseLinks=(c,cls)=>`<a class="${cls[0]}" href="cases/ver/${c.file}" target="_blank" rel="noopener" data-umami-event="Abrir case" data-umami-event-case="${c.id}">${L('Abrir case','Open case')} ↗</a><a class="${cls[1]}" href="cases/${c.file}" download="${c.file}" data-dl="${c.file}" data-umami-event="Baixar case" data-umami-event-case="${c.id}">${L('Baixar HTML','Download HTML')} ↓</a>`;
 
 window.KB={L,esc,CASES,QUOTES,ABOUT,PILLARS,SKILLS,TOOLS,BRANDS,INDUSTRIES,CONTACT,t,toast,setLang,initLang,initDownloads,caseLinks};
 })();
