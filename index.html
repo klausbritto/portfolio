@@ -203,9 +203,11 @@ section[data-frame].sel::after{left:auto;right:-21px;top:auto;bottom:-21px}
 .contact .mail a{font:700 clamp(20px,2.4vw,28px) "Inter Tight",sans-serif;text-decoration:none;border-bottom:2px solid var(--sel);overflow-wrap:anywhere}
 .contact .soc{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
 .foot{text-align:center;font-size:12.5px;color:var(--mut)}
-.dslink{display:flex;align-items:center;gap:14px;max-width:560px;margin:22px auto 0;padding:14px 18px;background:var(--frame);border-radius:6px;box-shadow:0 0 0 1px var(--edge);text-decoration:none;outline:1.5px solid transparent;transition:outline-color .2s}
+.dsrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:860px;margin:22px auto 0}
+@media (max-width:720px){.dsrow{grid-template-columns:1fr}}
+.dslink{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--frame);border-radius:6px;box-shadow:0 0 0 1px var(--edge);text-decoration:none;outline:1.5px solid transparent;transition:outline-color .2s}
 .dslink:hover{outline-color:var(--sel)}
-.dsic{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;border:1px dashed #9b7bff;color:var(--comp)}.dsic svg{width:14px;height:14px}
+.dsic{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;border:1px dashed #9b7bff;color:var(--comp)}.dsic svg{width:14px;height:14px}.dsic svg.fg{width:11px;height:16px}
 .dslink b{display:block;font:700 15px "Inter Tight",sans-serif}
 .dslink b+span,.dslink b~span{font-size:13px;color:var(--mut)}
 .dsgo{margin-left:auto;color:var(--sel);font-size:18px;transition:transform .2s}.dslink:hover .dsgo{transform:translateX(3px)}
@@ -218,11 +220,18 @@ section[data-frame].sel::after{left:auto;right:-21px;top:auto;bottom:-21px}
     <div class="mail"><a href="mailto:klausbritto@gmail.com" data-umami-event="Contato" data-umami-event-canal="email">klausbritto@gmail.com</a><button class="b" type="button" data-copy="klausbritto@gmail.com" data-umami-event="Contato" data-umami-event-canal="copiar-email" style="background:none;color:var(--ink);cursor:pointer"><span data-l="pt">Copiar</span><span data-l="en">Copy</span></button></div>
     <div class="soc"><a class="b" href="https://www.linkedin.com/in/klausbritto" target="_blank" rel="noopener" data-umami-event="Contato" data-umami-event-canal="linkedin">LinkedIn ↗</a><a class="b" href="https://www.behance.net/klausbritto" target="_blank" rel="noopener" data-umami-event="Contato" data-umami-event-canal="behance">Behance ↗</a></div>
   </div>
+  <div class="dsrow">
   <a class="dslink" href="design-system.html" data-umami-event="Design System">
     <span class="dsic" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 1l5 5-5 5-5-5z"/></svg></span>
     <span><b>Design System</b><span data-l="pt">Tokens, tipografia e componentes deste portfólio</span><span data-l="en">Tokens, typography and components of this portfolio</span></span>
     <span class="dsgo" aria-hidden="true">→</span>
   </a>
+  <a class="dslink" href="https://www.figma.com/design/1r3V9cSUid2j0N36wP6IX5/Portfolio?node-id=0-1&amp;t=cmJfTRTuP6c05emi-1" target="_blank" rel="noopener" data-umami-event="Handoff Figma">
+    <span class="dsic" aria-hidden="true"><svg class="fg" viewBox="0 0 12 18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 1H3.5a2.5 2.5 0 0 0 0 5H6zM6 6H3.5a2.5 2.5 0 0 0 0 5H6zM6 11H3.5A2.5 2.5 0 1 0 6 13.5zM6 1h2.5a2.5 2.5 0 0 1 0 5H6z"/><circle cx="8.5" cy="8.5" r="2.5"/></svg></span>
+    <span><b><span data-l="pt">Handoff no Figma</span><span data-l="en">Figma handoff</span></b><span data-l="pt">Telas, componentes e variáveis deste portfólio</span><span data-l="en">Screens, components and variables of this portfolio</span></span>
+    <span class="dsgo" aria-hidden="true">↗</span>
+  </a>
+  </div>
   <p class="foot" style="margin-top:18px">© 2026 Klaus Britto</p>
 </section>
 </main>
