@@ -133,7 +133,8 @@ main>section{margin-bottom:48px;scroll-margin-top:84px}
     <div class="swgrid" id="sw-acc"></div>
     <h3><span data-l="pt">Cores dos cases</span><span data-l="en">Case colors</span></h3>
     <div class="swgrid" id="sw-case"></div>
-    <p class="note"><span data-l="pt">Usadas só nas capas, no marcador do card e no fundo do KPI, a 12% de opacidade.</span><span data-l="en">Used only on covers, the card marker and the KPI background, at 12% opacity.</span></p>
+    <p class="note"><span data-l="pt">No portfólio: capa, marcador do card e fundo do KPI a 12%. Nas páginas dos cases viram o acento da página, com uma versão suave (fundos) e uma de texto para cada tema.</span><span data-l="en">On the portfolio: cover, card marker and KPI background at 12%. On the case pages they become the page accent, with a soft version (backgrounds) and a text version for each theme.</span></p>
+    <div class="scroll"><table class="ctab" id="casetones"><thead><tr><th>Case</th><th><span data-l="pt">Base</span><span data-l="en">Base</span></th><th><span data-l="pt">Suave · escuro</span><span data-l="en">Soft · dark</span></th><th><span data-l="pt">Texto · escuro</span><span data-l="en">Text · dark</span></th><th><span data-l="pt">Suave · claro</span><span data-l="en">Soft · light</span></th><th><span data-l="pt">Texto · claro</span><span data-l="en">Text · light</span></th></tr></thead><tbody></tbody></table></div>
     <h3><span data-l="pt">Contraste (WCAG 2.2)</span><span data-l="en">Contrast (WCAG 2.2)</span></h3>
     <div class="scroll"><table class="ctab" id="contrast"><thead><tr><th><span data-l="pt">Par</span><span data-l="en">Pair</span></th><th><span data-l="pt">Tema</span><span data-l="en">Theme</span></th><th class="n" style="text-align:right">Ratio</th><th><span data-l="pt">Resultado</span><span data-l="en">Result</span></th></tr></thead><tbody></tbody></table></div>
     <p class="note"><span data-l="pt">Calculado ao vivo a partir dos valores hex. AA pede 4,5:1 para texto normal e 3:1 para texto grande e elementos de interface.</span><span data-l="en">Calculated live from the hex values. AA requires 4.5:1 for normal text and 3:1 for large text and UI elements.</span></p>
@@ -314,6 +315,31 @@ main>section{margin-bottom:48px;scroll-margin-top:84px}
 .cgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 @media(max-width:860px){.cgrid2{grid-template-columns:minmax(0,1fr)}}
 .cbox h3{margin-top:0!important}
+.cbox.wide{grid-column:1/-1}
+.kbar{display:flex;align-items:center;gap:14px;width:100%;background:var(--bar);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:13.5px}
+.kbar b{font-weight:600;white-space:nowrap}#casetones code{white-space:nowrap}.kbar .cr{color:var(--mut);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kbar .cr span{color:var(--ink)}
+.kbar .ln{color:var(--mut);font-weight:500}.kbar .ln u{color:var(--ink);text-underline-offset:4px}
+.ktop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;width:100%;background:var(--frame);border-radius:4px;padding:24px;box-shadow:0 0 0 1px var(--edge)}
+.ktop .eye{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}.ktop .eye i,.ktop .cap i,.knext i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.ktop .eye b{color:var(--ink);font-weight:500}
+.ktop h4{font:800 clamp(30px,3.4vw,44px)/1.02 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:8px 0 0!important}
+.ktop h4 small{display:block;font:600 15px "Inter Tight",sans-serif;color:var(--mut);letter-spacing:0;margin-top:4px}
+.ktop .out{font:700 15px/1.3 "Inter Tight",sans-serif;margin-top:10px}
+.ktop .kp{display:inline-flex;gap:6px;align-items:baseline;margin-top:10px;background:color-mix(in srgb,var(--c) 14%,transparent);padding:5px 10px;border-radius:6px;font-size:12px;color:var(--mut)}.ktop .kp b{color:var(--ink);font:700 13.5px "Inter Tight",sans-serif}
+.ktop .mt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut)}.ktop .mt b{display:block;color:var(--ink);font:700 13px "Inter Tight",sans-serif}
+.ktop .cap{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin:0 0 6px 2px}
+.ktop .cv{border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--edge)}.ktop .cv img{display:block;width:100%;aspect-ratio:12/7.8;object-fit:cover;transform:scale(1.02);transition:transform .7s cubic-bezier(.2,.8,.2,1)}.ktop .cv:hover img{transform:scale(1.08);transition:transform .35s ease-out}
+.kend2{width:100%;text-align:center;background:var(--frame);border-radius:4px;padding:28px 24px 18px;box-shadow:0 0 0 1px var(--edge)}
+.kend2 img.ph{width:72px;height:72px;border-radius:50%;margin:0 auto;outline:1.5px solid var(--sel);outline-offset:4px;object-fit:cover}
+.kend2 h4{font:800 28px "Inter Tight",sans-serif;letter-spacing:-.02em;margin:18px 0 0!important}
+.kend2 .by{font-size:13px;color:var(--mut);margin-top:6px}.kend2 .by b{color:var(--ink);font-weight:600}
+.kend2 .bt{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.knext{display:flex;align-items:center;gap:12px;max-width:420px;margin:16px auto 0;padding:8px 14px 8px 8px;background:var(--canvas);border-radius:6px;box-shadow:0 0 0 1px var(--edge);text-align:left;text-decoration:none;color:var(--ink);outline:1.5px solid transparent;transition:outline-color .2s}
+.knext:hover{outline-color:var(--sel)}.knext img{width:76px;height:50px;border-radius:4px;object-fit:cover}
+.knext small{display:block;font-size:11.5px;color:var(--mut)}.knext b{font:700 14px "Inter Tight",sans-serif}
+.knext .go{margin-left:auto;color:var(--sel);transition:transform .2s}.knext:hover .go{transform:translateX(3px)}
+.kend2 .ft{display:flex;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut)}
+@media(max-width:700px){.ktop{grid-template-columns:minmax(0,1fr)}.ktop .fig{order:-1}}
 </style>
 <section id="componentes" data-title="Componentes|Components">
   <p class="flabel"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 1l5 5-5 5-5-5z"/></svg>Components</p>
@@ -351,6 +377,15 @@ main>section{margin-bottom:48px;scroll-margin-top:84px}
       <div class="cbox"><h3>Toast</h3>
         <div class="demo"><button class="b" type="button" id="toastbtn"><span data-l="pt">Mostrar toast</span><span data-l="en">Show toast</span></button></div>
         <p class="spec"><span><span data-l="pt">confirmação de copiar e baixar</span><span data-l="en">copy and download confirmation</span></span><span><span data-l="pt">some em 3,2s</span><span data-l="en">hides after 3.2s</span></span></p></div>
+      <div class="cbox wide"><h3><span data-l="pt">Páginas de case · barra</span><span data-l="en">Case pages · bar</span></h3>
+        <div class="demo"><div class="kbar"><b>← Klaus Britto</b><span class="cr">Cases / <span>Turn2C Design System</span></span><span class="ln"><u>PT</u> &nbsp; EN</span></div></div>
+        <p class="spec"><span><span data-l="pt">volta aos cases · caminho · tema e idioma compartilhados com o portfólio (kb-mode, kb-lang)</span><span data-l="en">back to cases · breadcrumb · theme and language shared with the portfolio (kb-mode, kb-lang)</span></span><span><span data-l="pt">mesma barra do portfólio</span><span data-l="en">same bar as the portfolio</span></span></p></div>
+      <div class="cbox wide"><h3><span data-l="pt">Páginas de case · topo</span><span data-l="en">Case pages · top</span></h3>
+        <div class="demo"><div class="ktop" style="--c:#ff6600"><div><p class="eye"><i></i><span data-l="pt">Estudo de caso</span><span data-l="en">Case study</span> · <b>Turn2C</b></p><h4>Turn2C <small>Design System</small></h4><p class="out"><span data-l="pt">678 componentes documentados em um DS em evolução</span><span data-l="en">678 documented components in an evolving DS</span></p><span class="kp"><b><span data-l="pt">678 componentes e 184 variáveis</span><span data-l="en">678 components and 184 variables</span></b><span data-l="pt">em 1 mês</span><span data-l="en">in 1 month</span></span><div class="mt"><div><span data-l="pt">Cliente</span><span data-l="en">Client</span><b>Turn2C</b></div><div><span data-l="pt">Período</span><span data-l="en">Period</span><b><span data-l="pt">Mar–Abr 2026</span><span data-l="en">Mar–Apr 2026</span></b></div><div><span data-l="pt">Foco</span><span data-l="en">Focus</span><b>Design System · ERP</b></div></div></div><div class="fig"><p class="cap"><i></i>Turn2C Design System — 2026</p><div class="cv"><img src="img/cover-turn2c.webp" alt=""></div></div></div></div>
+        <p class="spec"><span><span data-l="pt">mesmo conteúdo do card do portfólio: resultado, resumo, KPI e capa</span><span data-l="en">same content as the portfolio card: outcome, summary, KPI and cover</span></span><span><span data-l="pt">linha de dados: Cliente · Período (ou Escopo) · Foco</span><span data-l="en">data row: Client · Period (or Scope) · Focus</span></span><span>h1 clamp(44,5.6vw,76) · 800</span></p></div>
+      <div class="cbox wide"><h3><span data-l="pt">Páginas de case · rodapé e próximo case</span><span data-l="en">Case pages · footer and next case</span></h3>
+        <div class="demo"><div class="kend2"><img class="ph" src="img/klaus.webp" alt=""><h4><span data-l="pt">Obrigado pela leitura</span><span data-l="en">Thanks for reading</span></h4><p class="by"><b>Klaus Britto</b> · <span data-l="pt">Especialista UX/UI e Product Designer</span><span data-l="en">UX/UI Specialist &amp; Product Designer</span></p><div class="bt"><a class="b pri" href="#componentes">← <span data-l="pt">Voltar aos cases</span><span data-l="en">Back to case studies</span></a><a class="b" href="#componentes"><span data-l="pt">Vamos conversar?</span><span data-l="en">Let's talk?</span></a></div><a class="knext" href="#componentes" style="--c:#1a6b45"><img src="img/cover-risk.webp" alt=""><span><small><span data-l="pt">Próximo case</span><span data-l="en">Next case</span></small><b><span data-l="pt">Análise de risco com AI</span><span data-l="en">AI risk analysis</span></b></span><span class="go">→</span></a><p class="ft"><span>© 2026 Klaus Britto</span><span>klausbritto.com</span></p></div></div>
+        <p class="spec"><span><span data-l="pt">próximo case em ciclo: GTA → Turn2C → Análise de risco → CRM-Fácil</span><span data-l="en">next case loops: GTA → Turn2C → AI risk → CRM-Fácil</span></span><span><span data-l="pt">foto 168 com anel acento</span><span data-l="en">168 photo with accent ring</span></span></p></div>
     </div>
   </div>
 </section>
@@ -475,6 +510,7 @@ const RADII={xs:3,frame:4,token:5,sm:6,md:8,toast:10,comment:14,pill:999};
 const SHADOW={e1:'0 0 0 1px var(--edge), 0 2px 8px -4px rgb(0 0 0 / .08)',e2:'0 2px 6px -2px rgb(0 0 0 / .25)',e3:'0 8px 24px -12px rgb(0 0 0 / .25)',selection:'0 0 0 1.5px var(--sel)'};
 const MOTION={fast:['.2s','ease'],base:['.3s','ease'],enter:['.35s','ease-out'],settle:['.7s','cubic-bezier(.2,.8,.2,1)'],spring:['.75s','cubic-bezier(.34,1.35,.5,1)']};
 const TYPE_T=[['display-xl','Inter Tight',800,'clamp(48px, 7vw, 92px)',1.05,'-.02em'],['display-l','Inter Tight',800,'clamp(40px, 6vw, 72px)',1.05,'-.02em'],['heading-l','Inter Tight',700,'clamp(28px, 3.4vw, 40px)',1.05,'-.02em'],['number-l','Inter Tight',800,'clamp(34px, 3.84vw, 49px)',.9,'-.04em'],['heading-m','Inter Tight',700,'20px',1.1,'-.02em'],['subtitle','Inter Tight',600,'clamp(18px, 2vw, 22px)',1.3,'0'],['heading-s','Inter Tight',700,'17px',1.1,'-.02em'],['body-l','Inter',400,'18px',1.5,'0'],['body-m','Inter',400,'15.5px',1.6,'0'],['body-s','Inter',400,'14.5px',1.65,'0'],['label','Inter',600,'13.5px',1.2,'0'],['caption','Inter',500,'12.5px',1.3,'0'],['micro','Inter',500,'11.5px',1,'0']];
+const CASE_TONES={gta:{'soft-dark':'rgb(112 0 189 / .18)','ink-dark':'#b56be5','soft-light':'rgb(112 0 189 / .09)','ink-light':'#7000bd'},turn2c:{'soft-dark':'rgb(255 102 0 / .14)','ink-dark':'#ff9854','soft-light':'rgb(255 102 0 / .08)','ink-light':'#b54800'},risk:{'soft-dark':'rgb(76 195 138 / .12)','ink-dark':'#6fd39f','soft-light':'#e8f5ec','ink-light':'#1a6b45'},crm:{'soft-dark':'rgb(26 139 232 / .14)','ink-dark':'#5cb3f5','soft-light':'#eaf4fd','ink-light':'#0271bc'}};
 const ACCENTS={cursor:'#e0457b','text-style':'#9747ff','component-border':'#9b7bff',pin:'#7c5cff',handle:'#ffffff'};
 const keys=Object.keys(DARK);
 function buildCSS(){
@@ -483,6 +519,7 @@ function buildCSS(){
   keys.forEach(k=>{if(LIGHT[k]!==DARK[k]||k==='sel')ln.push(`  --${k}: ${LIGHT[k]};`)});ln.push('}','',':root {','  /* Acentos */');
   Object.entries(ACCENTS).forEach(([k,v])=>ln.push(`  --accent-${k}: ${v};`));
   ln.push('','  /* Cores dos cases */');CASES.forEach(c=>ln.push(`  --case-${c.id}: ${c.color};`));
+  ln.push('','  /* Acento das páginas de case (suave = fundos, ink = texto) */');CASES.forEach(c=>{const t=CASE_TONES[c.id];if(t)Object.entries(t).forEach(([k,v])=>ln.push(`  --case-${c.id}-${k}: ${v};`))});
   ln.push('','  /* Tipografia */','  --font-display: "Inter Tight", Inter, sans-serif;','  --font-text: Inter, system-ui, sans-serif;');
   TYPE_T.forEach(([n,f,w,sz,lh,ls])=>ln.push(`  --type-${n}: ${w} ${sz}/${lh} ${f==='Inter'?'var(--font-text)':'var(--font-display)'};${ls!=='0'?'  /* tracking '+ls+' */':''}`));
   ln.push('','  /* Espaçamento */');SPACE.forEach(v=>ln.push(`  --space-${v}: ${v}px;`));
@@ -494,7 +531,7 @@ function buildCSS(){
 }
 function buildJSON(){
   const col={};keys.forEach(k=>col[k]={$type:'color',$value:DARK[k],$extensions:{'mode.light':LIGHT[k]}});
-  const o={$description:'Klaus Britto · Design System v1.0',color:{...col,accent:Object.fromEntries(Object.entries(ACCENTS).map(([k,v])=>[k,{$type:'color',$value:v}])),case:Object.fromEntries(CASES.map(c=>[c.id,{$type:'color',$value:c.color}]))},
+  const o={$description:'Klaus Britto · Design System v1.0',color:{...col,accent:Object.fromEntries(Object.entries(ACCENTS).map(([k,v])=>[k,{$type:'color',$value:v}])),case:Object.fromEntries(CASES.map(c=>[c.id,{$type:'color',$value:c.color,...(CASE_TONES[c.id]?{soft:{$type:'color',$value:CASE_TONES[c.id]['soft-dark'],$extensions:{'mode.light':CASE_TONES[c.id]['soft-light']}},ink:{$type:'color',$value:CASE_TONES[c.id]['ink-dark'],$extensions:{'mode.light':CASE_TONES[c.id]['ink-light']}}}:{})}]))},
    fontFamily:{display:{$type:'fontFamily',$value:['Inter Tight','Inter','sans-serif']},text:{$type:'fontFamily',$value:['Inter','system-ui','sans-serif']}},
    typography:Object.fromEntries(TYPE_T.map(([n,f,w,sz,lh,ls])=>[n,{$type:'typography',$value:{fontFamily:f==='Inter'?'{fontFamily.text}':'{fontFamily.display}',fontWeight:w,fontSize:sz,lineHeight:lh,letterSpacing:ls}}])),
    space:Object.fromEntries(SPACE.map(v=>[String(v),{$type:'dimension',$value:v+'px'}])),
@@ -526,10 +563,17 @@ const SPEC=[
  [['Comentário','Comment'],['frame','mut','line','sel'],'pino 40 · balão r 4/14/14/14 · E3',['estático','static']],
  [['Cursor "você"','"You" cursor'],['accent-cursor'],'seta 22 · pílula Caption 12.5/600',['segue o título ativo (mola .75s)','follows active title (.75s spring)']],
  [['Toast','Toast'],['ink','canvas'],'px 18 · py 12 · r 10 · bottom 24',['entra 16px, some em 3,2s','slides 16px, hides after 3.2s']],
- [['Link do Design System','Design System link'],['frame','edge','comp','sel'],'max 560 · px 18 · py 14 · r 6',['hover: contorno + seta avança 3px','hover: outline + arrow moves 3px']]
+ [['Link do Design System','Design System link'],['frame','edge','comp','sel'],'max 560 · px 18 · py 14 · r 6',['hover: contorno + seta avança 3px','hover: outline + arrow moves 3px']],
+ [['Barra do case','Case bar'],['bar','line','ink','mut'],'mesma da navegação · caminho Caption 13.5',['tema e idioma compartilhados com o portfólio','theme and language shared with the portfolio']],
+ [['Seção do case','Case section'],['frame','edge','sel','mut'],'frame até 1120 · rótulo "# nome" · gap 76',['selecionada por rolagem ou hover','selected by scroll or hover']],
+ [['Topo do case','Case top'],['frame','ink','mut','case-*-soft','sel'],'grade 1fr/1.02fr · h1 clamp(44,5.6vw,76) · dados em 3 colunas',['capa: zoom 8% e paralaxe no hover','cover: 8% zoom and parallax on hover']],
+ [['Rodapé do case','Case footer'],['frame','ink','mut','sel','line'],'foto 168 · h2 clamp(40,6vw,72) · botões + próximo case',['estático','static']],
+ [['Próximo case','Next case'],['well','edge','sel'],'max 560 · miniatura 104×68 · r 6',['hover: contorno + seta avança 3px','hover: outline + arrow moves 3px']]
 ];
+function renderTones(){const b=document.querySelector('#casetones tbody');if(!b)return;const sw=v=>`<span style="display:inline-flex;align-items:center;gap:6px"><b style="width:14px;height:14px;border-radius:3px;background:${v};box-shadow:0 0 0 1px var(--line)"></b><code>${v}</code></span>`;b.innerHTML=CASES.map(c=>{const t=CASE_TONES[c.id];const n=Array.isArray(c.name)?KB.t(c.name[0],c.name[1]):c.name;return `<tr><td>${esc(n)}</td><td>${sw(c.color)}</td><td>${sw(t['soft-dark'])}</td><td>${sw(t['ink-dark'])}</td><td>${sw(t['soft-light'])}</td><td>${sw(t['ink-light'])}</td></tr>`}).join('')}
+renderTones();
 function renderSpec(){const h=[KB.t('Componente','Component'),'Tokens',KB.t('Medidas','Measurements'),KB.t('Estados','States')];$('spec').querySelector('tbody').innerHTML=SPEC.map(([n,t,m,st])=>`<tr><td data-l2="${h[0]}">${L(n[0],n[1])}</td><td data-l2="${h[1]}"><span class="tok-l">${t.map(x=>`<code>${esc('--'+x)}</code>`).join('')}</span></td><td data-l2="${h[2]}">${esc(m)}</td><td data-l2="${h[3]}">${L(st[0],st[1])}</td></tr>`).join('')}
-renderSpec();counts();document.addEventListener('kb:lang',()=>{renderSpec();counts()});
+renderSpec();counts();document.addEventListener('kb:lang',()=>{renderSpec();renderTones();counts()});
 
 // índice e seleção do frame em foco
 const secs=[...document.querySelectorAll('main>section')];
