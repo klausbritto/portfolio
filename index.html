@@ -200,6 +200,7 @@ section[data-frame].sel::after{left:auto;right:-21px;top:auto;bottom:-21px}
 .bubble blockquote{margin:0;font-size:14.5px;line-height:1.65}
 .bubble footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
 .bubble footer a{color:var(--sel);font-weight:600;text-decoration:none}
+.comments>.col{display:grid;gap:28px;align-content:start}
 @media(max-width:860px){.comments{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="recomendacoes" data-frame>
@@ -287,11 +288,13 @@ $('caselist').innerHTML=CASES.map(c=>`<article class="card" style="--c:${c.color
   <h3>${L(esc(c.outcome[0]),esc(c.outcome[1]))}</h3><p>${L(esc(c.sum[0]),esc(c.sum[1]))}</p>
   <div class="kpi"><b>${L(c.kpi[0],c.kpi[1])}</b>${c.kpiL[0]?L(c.kpiL[0],c.kpiL[1]):''}</div>
   <div class="acts">${caseLinks(c,['b pri','b'])}</div></div></div></article>`).join('');
-const COLORS=['#7c5cff','#e0457b'];
-$('quotes').innerHTML=QUOTES.map((q,i)=>`<div class="cm" style="--c:${COLORS[i]}"><span class="pin">${q.ini}</span><div class="bubble">
+const COLORS=['#7c5cff','#e0457b','#14ae5c','#e8590c','#0b8bd8','#0e9f9a'];
+const qHTML=QUOTES.map((q,i)=>`<div class="cm" style="--c:${COLORS[i]}"><span class="pin">${q.ini}</span><div class="bubble">
   <header><strong>${esc(q.name)}</strong><span class="r">${L(esc(q.role[0]),esc(q.role[1]))}</span></header>
-  <blockquote>${q.text.length>1?L(esc(q.text[0]),esc(q.text[1])):esc(q.text[0])}</blockquote>
-  <footer><span>${L(q.note[0],q.note[1])}</span><a href="${q.url}" target="_blank" rel="noopener">LinkedIn ↗</a></footer></div></div>`).join('');
+  <blockquote>${(q.text.length>1?L(esc(q.text[0]),esc(q.text[1])):esc(q.text[0])).replace(/\n\n/g,'<br><br>')}</blockquote>
+  <footer><span>${L(q.note[0],q.note[1])}</span><a href="${q.url}" target="_blank" rel="noopener">LinkedIn ↗</a></footer></div></div>`);
+// duas colunas equilibradas pelo tamanho do texto (sem buracos entre os balões)
+{const cols=[[],[]],h=[0,0];qHTML.forEach((c,i)=>{const k=h[0]<=h[1]?0:1;cols[k].push(c);h[k]+=QUOTES[i].text[0].length+400});$('quotes').innerHTML=cols.map(c=>`<div class="col">${c.join('')}</div>`).join('')}
 
 // imagens dos cards se movem levemente com o mouse
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -354,7 +357,7 @@ ANNO.forEach(([h])=>{const host=document.querySelector(h);if(!host)return;const 
 const sw=(hex,label)=>`<span class="sw"><b style="background:${hex}"></b>${label?label+' ':''}<span>${hex.toUpperCase()}</span></span>`;
 function annotate(){
   const v=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const SW={cases:CASES.map(c=>sw(c.color,'')).join(''),recs:sw('#7c5cff','')+sw('#e0457b',''),theme:sw(v('--canvas'),'Canvas')+sw(v('--frame'),'Frame')+sw(v('--ink'),'Ink')+sw(v('--sel'),'Accent')};
+  const SW={cases:CASES.map(c=>sw(c.color,'')).join(''),recs:COLORS.map(c=>sw(c,'')).join(''),theme:sw(v('--canvas'),'Canvas')+sw(v('--frame'),'Frame')+sw(v('--ink'),'Ink')+sw(v('--sel'),'Accent')};
   ANNO.forEach(([h,items])=>{const host=document.querySelector(h);if(!host)return;const box=host.querySelector(':scope>.annos');
     box.innerHTML=items.map(([k,q,x])=>{
       if(k==='sw')return `<div class="swrow">${SW[q]}</div>`;
