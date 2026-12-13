@@ -188,6 +188,11 @@ section[data-frame].sel::after{left:auto;right:-21px;top:auto;bottom:-21px}
     </div>
   </div>
   <div class="cgrid" id="caselist"></div>
+  <a class="bebar" href="https://www.behance.net/klausbritto" target="_blank" rel="noopener" data-umami-event="Behance banner">
+    <span class="bebar-ic" aria-hidden="true">Bē</span>
+    <span class="bebar-t"><b><span data-l="pt">Design gráfico no Behance</span><span data-l="en">Graphic design on Behance</span></b><span class="bebar-s"><span data-l="pt">Projetos de marca, identidade visual e direção de arte</span><span data-l="en">Branding, visual identity and art direction projects</span></span></span>
+    <span class="bebar-go" aria-hidden="true">↗</span>
+  </a>
 </section>
 
 <style>
@@ -219,6 +224,14 @@ section[data-frame].sel::after{left:auto;right:-21px;top:auto;bottom:-21px}
 .contact .mail a{font:700 clamp(20px,2.4vw,28px) "Inter Tight",sans-serif;text-decoration:none;border-bottom:2px solid var(--sel);overflow-wrap:anywhere}
 .contact .soc{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
 .foot{text-align:center;font-size:12.5px;color:var(--mut)}
+.bebar{display:flex;align-items:center;gap:12px;margin-top:28px;padding:9px 16px 9px 10px;min-height:48px;background:var(--frame);border-radius:6px;box-shadow:0 0 0 1px var(--edge);text-decoration:none;outline:1.5px solid transparent;transition:outline-color .2s}
+.bebar:hover{outline-color:var(--sel)}
+.bebar-ic{flex:none;width:30px;height:30px;border-radius:6px;background:#1769ff;color:#fff;display:grid;place-items:center;font:800 13px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.bebar-t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+.bebar-t b{font:700 15px "Inter Tight",sans-serif}
+.bebar-s{font-size:13px;color:var(--mut)}
+.bebar-go{margin-left:auto;color:var(--sel);font-size:16px;transition:transform .2s}.bebar:hover .bebar-go{transform:translate(2px,-2px)}
+@media(max-width:600px){.bebar-s{display:none}}
 .thisport{margin-bottom:36px}
 .thisport .handle{font-size:12.5px;font-weight:500;color:var(--mut);margin:0 0 8px 2px;display:flex;gap:6px;align-items:center;min-height:28px}
 .thisport .handle i{width:9px;height:9px;border-radius:2px;background:var(--sel)}
@@ -237,7 +250,7 @@ section[data-frame].sel::after{left:auto;right:-21px;top:auto;bottom:-21px}
     <h2><span data-l="pt">Vamos conversar?</span><span data-l="en">Let's talk?</span></h2>
     <p><span data-l="pt">Fique à vontade para entrar em contato — sobre design, inovação, experiências, tendências ou parcerias.</span><span data-l="en">Feel free to reach out — about design, innovation, experiences, trends or partnerships.</span></p>
     <div class="mail"><a href="mailto:klausbritto@gmail.com" data-umami-event="Contato" data-umami-event-canal="email">klausbritto@gmail.com</a><button class="b" type="button" data-copy="klausbritto@gmail.com" data-umami-event="Contato" data-umami-event-canal="copiar-email" style="background:none;color:var(--ink);cursor:pointer"><span data-l="pt">Copiar</span><span data-l="en">Copy</span></button></div>
-    <div class="soc"><a class="b" href="https://www.linkedin.com/in/klausbritto" target="_blank" rel="noopener" data-umami-event="Contato" data-umami-event-canal="linkedin">LinkedIn ↗</a><a class="b" href="https://www.behance.net/klausbritto" target="_blank" rel="noopener" data-umami-event="Contato" data-umami-event-canal="behance">Behance ↗</a></div>
+    <div class="soc"><a class="b" href="https://www.linkedin.com/in/klausbritto" target="_blank" rel="noopener" data-umami-event="Contato" data-umami-event-canal="linkedin">LinkedIn ↗</a></div>
   </div>
   <p class="foot" style="margin-top:22px">© 2026 Klaus Britto</p>
 </section>
