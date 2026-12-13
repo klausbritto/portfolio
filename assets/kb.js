@@ -7,9 +7,9 @@ const CASES=[
  {id:'gta',file:'GTA-Case-Study-Klaus-Britto.html',img:'img/cover-gta.webp',color:'#7000bd',
   name:'GTA — Global Technician App',client:['TKE','TKE'],year:'2024–2025',
   tags:['Mobile · Discovery · Testes com usuários','Mobile · Discovery · User testing'],
-  outcome:['De menos de 100 para mais de 1.000 técnicos usando o app em 6 meses','From under 100 to 1,000+ technicians using the app in 6 months'],
-  sum:['App de campo para provisionamento, manutenção e conexão de elevadores, usado por técnicos em 6 territórios. Levei um novo processo de Discovery e ajudei a implementá-lo com os POs.','Field app for provisioning, maintenance and elevator connectivity, used by technicians across 6 territories. I brought in a new Discovery process and helped the POs put it in place.'],
-  kpi:['De menos de 100 para mais de 1.000','From under 100 to over 1,000'],kpiL:['usuários em 6 meses','users in 6 months']},
+  outcome:['Adoção de 0,2% para 10–20% entre 65 mil técnicos em 6 meses','Adoption up from 0.2% to 10–20% of 65,000 technicians in 6 months'],
+  sum:['App de campo para provisionamento, manutenção e conexão de elevadores, usado por técnicos em 6 territórios. Conduzi o primeiro mapeamento completo da jornada do técnico, com entrevistas na Espanha, Alemanha, EUA e Brasil.','Field app for provisioning, maintenance and elevator connectivity, used by technicians across 6 territories. I led the first end-to-end mapping of the technician journey, with interviews in Spain, Germany, the US and Brazil.'],
+  kpi:['De 0,2% para 10–20%','From 0.2% to 10–20%'],kpiL:['de adoção entre 65 mil técnicos em 6 meses','adoption among 65,000 technicians in 6 months']},
  {id:'turn2c',file:'Turn2C-Design-System-Case-Study-Klaus-Britto.html',img:'img/cover-turn2c.webp',color:'#ff6600',
   name:'Turn2C Design System',client:['Turn2C','Turn2C'],year:'2026',
   tags:['Design System · ERP · IA','Design System · ERP · AI'],
@@ -25,7 +25,7 @@ const CASES=[
  {id:'crm',file:'CRM-Facil-Case-Study-Klaus-Britto.html',img:'img/cover-crm.webp',color:'#0271bc',
   name:'CRM-Fácil',client:['Paschoalotto','Paschoalotto'],year:'2021–2022',
   tags:['Web · Fintech · Call center','Web · Fintech · Call center'],
-  outcome:['Encerramento de chamada de 5–6 min para até 2 min, para mais de 9.000 atendentes','Call wrap-up cut from 5–6 min to up to 2 min, for 9,000+ agents'],
+  outcome:['Encerramento de chamada de 5–6 min para até 2 min, para mais de 10 mil atendentes','Call wrap-up cut from 5–6 min to up to 2 min, for 10,000+ agents'],
   sum:['Novo CRM web para uma das maiores recuperadoras de crédito da América Latina, com negociação customizável e dentro da LGPD.','A new web CRM for one of Latin America\'s largest credit recovery companies, with customizable negotiation, compliant with the LGPD.'],
   kpi:['−50%','−50%'],kpiL:['no tempo de encerramento do atendimento','in call wrap-up time']}
 ];
