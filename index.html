@@ -392,5 +392,17 @@ document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click'
 KB.initLang();KB.initDownloads();annotate();
 }
 </script>
+<script>
+/* Umami: seções vistas e leitura da home */
+(function(){
+  function T(n,d){try{if(window.umami)umami.track(n,d)}catch(e){}}
+  var seen={};
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(e.isIntersecting&&!seen[id]){seen[id]=1;T('Home: seção vista',{secao:id})}})},{threshold:.35});
+    ['sobre','cases','recomendacoes','contato'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
+  var done={};
+  addEventListener('scroll',function(){var h=document.documentElement,p=(h.scrollTop+innerHeight)/h.scrollHeight*100;[25,50,75,100].forEach(function(m){if(p>=m-1&&!done[m]){done[m]=1;T('Home: leitura',{progresso:m+'%'})}})},{passive:true});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#quotes a');if(a)T('Recomendação',{pessoa:(a.closest('.cm')&&a.closest('.cm').querySelector('strong')||{}).textContent||''})},true);
+})();
+</script>
 </body>
 </html>
